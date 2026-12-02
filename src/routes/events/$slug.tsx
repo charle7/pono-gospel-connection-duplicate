@@ -8,6 +8,7 @@ import { getEvent } from "@/lib/pono.functions";
 import { availability, canBuy, formatDate, formatPrice, formatTime, fromPrice } from "@/lib/pono";
 import { StatusBadge } from "@/components/pono/StatusBadge";
 import { EventCard } from "@/components/pono/EventCard";
+import { CheckoutPanel } from "@/components/pono/CheckoutPanel";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 const eventQuery = (slug: string) => queryOptions({ queryKey: ["event", slug], queryFn: () => getEvent({ data: { slug } }) });
@@ -134,10 +135,7 @@ function EventPage() {
             })}
           </div>
           <div className="mt-4 flex justify-between border-t border-border pt-4 font-semibold"><span>Total</span><span>{count ? `${formatPrice(total)}${total ? " CAD" : ""}` : "$0"}</span></div>
-          <button disabled className="mt-4 w-full rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground disabled:opacity-60">
-            {a === "Waitlist Available" ? "Waitlist opens with checkout" : canBuy(a) ? (count ? "Checkout coming next" : "Select tickets") : a}
-          </button>
-          <p className="mt-2 text-center text-xs text-muted-foreground">Demo website. Online checkout is being added next; no payments are taken.</p>
+          <CheckoutPanel eventId={e.id} availability={a} qty={qty} total={total} count={count} onDone={() => setQty({})} />
           <div className="mt-6 flex items-center gap-4 rounded-xl bg-muted p-3">
             {url && <QRCodeSVG value={url + "#tickets"} size={72} aria-label="QR code for this event page" />}
             <p className="text-xs text-muted-foreground">Scan to open this event's ticket page on your phone.</p>

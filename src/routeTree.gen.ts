@@ -10,12 +10,19 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdvertiseRouteImport } from './routes/advertise'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as EventTicketsRouteImport } from './routes/event-tickets'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SubmitEventRouteImport } from './routes/submit-event'
 import { Route as VideosRouteImport } from './routes/videos'
+import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as AuthenticatedMyTicketsRouteImport } from './routes/_authenticated/my-tickets'
+import { Route as AuthenticatedOrganizerRouteImport } from './routes/_authenticated/organizer'
 import { Route as ArtistsIndexRouteImport } from './routes/artists/index'
 import { Route as ArtistsSlugRouteImport } from './routes/artists/$slug'
 import { Route as EventsIndexRouteImport } from './routes/events/index'
@@ -25,6 +32,10 @@ import { Route as LegalPageRouteImport } from './routes/legal/$page'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -37,6 +48,11 @@ const AdvertiseRoute = AdvertiseRouteImport.update({
   path: '/advertise',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
@@ -45,6 +61,11 @@ const ContactRoute = ContactRouteImport.update({
 const EventTicketsRoute = EventTicketsRouteImport.update({
   id: '/event-tickets',
   path: '/event-tickets',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SubmitEventRoute = SubmitEventRouteImport.update({
@@ -56,6 +77,26 @@ const VideosRoute = VideosRouteImport.update({
   id: '/videos',
   path: '/videos',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAccountRoute = AuthenticatedAccountRouteImport.update({
+  id: '/account',
+  path: '/account',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedMyTicketsRoute = AuthenticatedMyTicketsRouteImport.update({
+  id: '/my-tickets',
+  path: '/my-tickets',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedOrganizerRoute = AuthenticatedOrganizerRouteImport.update({
+  id: '/organizer',
+  path: '/organizer',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const ArtistsIndexRoute = ArtistsIndexRouteImport.update({
   id: '/artists/',
@@ -87,10 +128,16 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/advertise': typeof AdvertiseRoute
+  '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
   '/event-tickets': typeof EventTicketsRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/submit-event': typeof SubmitEventRoute
   '/videos': typeof VideosRoute
+  '/account': typeof AuthenticatedAccountRoute
+  '/admin': typeof AuthenticatedAdminRoute
+  '/my-tickets': typeof AuthenticatedMyTicketsRoute
+  '/organizer': typeof AuthenticatedOrganizerRoute
   '/artists/$slug': typeof ArtistsSlugRoute
   '/events/$slug': typeof EventsSlugRoute
   '/legal/$page': typeof LegalPageRoute
@@ -101,10 +148,16 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/advertise': typeof AdvertiseRoute
+  '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
   '/event-tickets': typeof EventTicketsRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/submit-event': typeof SubmitEventRoute
   '/videos': typeof VideosRoute
+  '/account': typeof AuthenticatedAccountRoute
+  '/admin': typeof AuthenticatedAdminRoute
+  '/my-tickets': typeof AuthenticatedMyTicketsRoute
+  '/organizer': typeof AuthenticatedOrganizerRoute
   '/artists/$slug': typeof ArtistsSlugRoute
   '/events/$slug': typeof EventsSlugRoute
   '/legal/$page': typeof LegalPageRoute
@@ -114,12 +167,19 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/about': typeof AboutRoute
   '/advertise': typeof AdvertiseRoute
+  '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
   '/event-tickets': typeof EventTicketsRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/submit-event': typeof SubmitEventRoute
   '/videos': typeof VideosRoute
+  '/_authenticated/account': typeof AuthenticatedAccountRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRoute
+  '/_authenticated/my-tickets': typeof AuthenticatedMyTicketsRoute
+  '/_authenticated/organizer': typeof AuthenticatedOrganizerRoute
   '/artists/$slug': typeof ArtistsSlugRoute
   '/events/$slug': typeof EventsSlugRoute
   '/legal/$page': typeof LegalPageRoute
@@ -132,10 +192,16 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/advertise'
+    | '/auth'
     | '/contact'
     | '/event-tickets'
+    | '/reset-password'
     | '/submit-event'
     | '/videos'
+    | '/account'
+    | '/admin'
+    | '/my-tickets'
+    | '/organizer'
     | '/artists/$slug'
     | '/events/$slug'
     | '/legal/$page'
@@ -146,10 +212,16 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/advertise'
+    | '/auth'
     | '/contact'
     | '/event-tickets'
+    | '/reset-password'
     | '/submit-event'
     | '/videos'
+    | '/account'
+    | '/admin'
+    | '/my-tickets'
+    | '/organizer'
     | '/artists/$slug'
     | '/events/$slug'
     | '/legal/$page'
@@ -158,12 +230,19 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
     | '/about'
     | '/advertise'
+    | '/auth'
     | '/contact'
     | '/event-tickets'
+    | '/reset-password'
     | '/submit-event'
     | '/videos'
+    | '/_authenticated/account'
+    | '/_authenticated/admin'
+    | '/_authenticated/my-tickets'
+    | '/_authenticated/organizer'
     | '/artists/$slug'
     | '/events/$slug'
     | '/legal/$page'
@@ -173,10 +252,13 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
   AdvertiseRoute: typeof AdvertiseRoute
+  AuthRoute: typeof AuthRoute
   ContactRoute: typeof ContactRoute
   EventTicketsRoute: typeof EventTicketsRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   SubmitEventRoute: typeof SubmitEventRoute
   VideosRoute: typeof VideosRoute
   ArtistsSlugRoute: typeof ArtistsSlugRoute
@@ -195,6 +277,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/about': {
       id: '/about'
       path: '/about'
@@ -207,6 +296,13 @@ declare module '@tanstack/react-router' {
       path: '/advertise'
       fullPath: '/advertise'
       preLoaderRoute: typeof AdvertiseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -223,6 +319,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EventTicketsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/submit-event': {
       id: '/submit-event'
       path: '/submit-event'
@@ -236,6 +339,34 @@ declare module '@tanstack/react-router' {
       fullPath: '/videos'
       preLoaderRoute: typeof VideosRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/account': {
+      id: '/_authenticated/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof AuthenticatedAccountRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/my-tickets': {
+      id: '/_authenticated/my-tickets'
+      path: '/my-tickets'
+      fullPath: '/my-tickets'
+      preLoaderRoute: typeof AuthenticatedMyTicketsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/organizer': {
+      id: '/_authenticated/organizer'
+      path: '/organizer'
+      fullPath: '/organizer'
+      preLoaderRoute: typeof AuthenticatedOrganizerRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/artists/': {
       id: '/artists/'
@@ -275,12 +406,32 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAccountRoute: typeof AuthenticatedAccountRoute
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
+  AuthenticatedMyTicketsRoute: typeof AuthenticatedMyTicketsRoute
+  AuthenticatedOrganizerRoute: typeof AuthenticatedOrganizerRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAccountRoute: AuthenticatedAccountRoute,
+  AuthenticatedAdminRoute: AuthenticatedAdminRoute,
+  AuthenticatedMyTicketsRoute: AuthenticatedMyTicketsRoute,
+  AuthenticatedOrganizerRoute: AuthenticatedOrganizerRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AboutRoute: AboutRoute,
   AdvertiseRoute: AdvertiseRoute,
+  AuthRoute: AuthRoute,
   ContactRoute: ContactRoute,
   EventTicketsRoute: EventTicketsRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   SubmitEventRoute: SubmitEventRoute,
   VideosRoute: VideosRoute,
   ArtistsSlugRoute: ArtistsSlugRoute,

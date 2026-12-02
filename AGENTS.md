@@ -33,3 +33,8 @@ use the editor.
 - Every seeded sample row carries is_demo=true and seed_batch, so demo content can be removed without touching real data.
 - Public reads go through server functions in src/lib/pono.functions.ts using a publishable-key client; event availability is computed from ticket_types in src/lib/pono.ts, never stored.
 - Brand colours live as tokens in src/styles.css (ink, gold, primary purple); components never hard-code colours.
+- Signed-in pages (under src/routes/_authenticated/) read and write through the browser Supabase client with RLS; no server functions needed there.
+- Anything that moves ticket counts or money (checkout, refunds, check-in, synthetic sales) runs in SECURITY DEFINER database functions (place_order, resolve_refund, check_in_ticket, admin_*), so stock checks are atomic and clients never update sold/orders directly.
+- Roles live in user_roles (admin/organizer/user); organizer access to events comes from organizer_members via my_event_ids(). The first signed-in person can claim admin only while none exists (claim_first_admin).
+- Checkout is test mode (payment_mode='test') until a payment provider is connected; place_order is the single place an order is created.
+- Synthetic orders carry seed_batch='synthetic' and is_demo=true; admin_remove_synthetic reverses their ticket counts.

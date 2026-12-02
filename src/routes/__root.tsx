@@ -15,6 +15,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Header } from "@/components/pono/Header";
 import { Footer } from "@/components/pono/Footer";
 import { Toaster } from "@/components/ui/sonner";
+import { AuthProvider } from "@/hooks/use-auth";
 
 function NotFoundComponent() {
   return (
@@ -128,6 +129,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+      <AuthProvider>
       <div className="flex min-h-screen flex-col">
         <Header />
         <main className="flex-1">
@@ -136,6 +138,7 @@ function RootComponent() {
         <Footer />
       </div>
       <Toaster />
+      </AuthProvider>
     </QueryClientProvider>
   );
 }

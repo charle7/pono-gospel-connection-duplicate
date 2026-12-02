@@ -8,6 +8,20 @@
       "when": 1796225040878,
       "tag": "0000_pono_core_content",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796227447050,
+      "tag": "0001_accounts_tickets_dashboards",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796227624773,
+      "tag": "0002_media_bucket_admin_uploads",
+      "breakpoints": true
     }
   ]
 }

@@ -100,6 +100,57 @@ export type Database = {
         }
         Relationships: []
       }
+      discount_codes: {
+        Row: {
+          active: boolean
+          code: string
+          created_at: string
+          event_id: string | null
+          expires_at: string | null
+          id: string
+          is_demo: boolean
+          max_uses: number | null
+          percent_off: number
+          seed_batch: string | null
+          uses: number
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          code: string
+          created_at?: string
+          event_id?: string | null
+          expires_at?: string | null
+          id?: string
+          is_demo?: boolean
+          max_uses?: number | null
+          percent_off: number
+          seed_batch?: string | null
+          uses?: number
+        }
+        Update: {
+          active?: boolean
+          code?: string
+          created_at?: string
+          event_id?: string | null
+          expires_at?: string | null
+          id?: string
+          is_demo?: boolean
+          max_uses?: number | null
+          percent_off?: number
+          seed_batch?: string | null
+          uses?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "discount_codes_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "events"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       event_artists: {
         Row: {
           artist_id: string
@@ -331,6 +382,103 @@ export type Database = {
         }
         Relationships: []
       }
+      orders: {
+        Row: {
+          buyer_email: string
+          buyer_name: string
+          created_at: string
+          discount_cents: number
+          discount_code_id: string | null
+          event_id: string
+          id: string
+          is_demo: boolean
+          payment_mode: string
+          refund_reason: string
+          seed_batch: string | null
+          status: string
+          subtotal_cents: number
+          total_cents: number
+          user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          buyer_email: string
+          buyer_name: string
+          created_at?: string
+          discount_cents?: number
+          discount_code_id?: string | null
+          event_id: string
+          id?: string
+          is_demo?: boolean
+          payment_mode?: string
+          refund_reason?: string
+          seed_batch?: string | null
+          status?: string
+          subtotal_cents?: number
+          total_cents?: number
+          user_id?: string | null
+        }
+        Update: {
+          buyer_email?: string
+          buyer_name?: string
+          created_at?: string
+          discount_cents?: number
+          discount_code_id?: string | null
+          event_id?: string
+          id?: string
+          is_demo?: boolean
+          payment_mode?: string
+          refund_reason?: string
+          seed_batch?: string | null
+          status?: string
+          subtotal_cents?: number
+          total_cents?: number
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "orders_discount_code_id_fkey"
+            columns: ["discount_code_id"]
+            isOneToOne: false
+            referencedRelation: "discount_codes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "orders_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "events"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      organizer_members: {
+        Row: {
+          created_at: string
+          organizer_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          organizer_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          organizer_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "organizer_members_organizer_id_fkey"
+            columns: ["organizer_id"]
+            isOneToOne: false
+            referencedRelation: "organizers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       organizers: {
         Row: {
           city: string
@@ -368,6 +516,34 @@ export type Database = {
           seed_batch?: string | null
           slug?: string
           status?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          city: string
+          created_at: string
+          email: string
+          full_name: string
+          id: string
+          phone: string
+        }
+        ComputedFields: never
+        Insert: {
+          city?: string
+          created_at?: string
+          email?: string
+          full_name?: string
+          id: string
+          phone?: string
+        }
+        Update: {
+          city?: string
+          created_at?: string
+          email?: string
+          full_name?: string
+          id?: string
+          phone?: string
         }
         Relationships: []
       }
@@ -462,6 +638,99 @@ export type Database = {
           },
         ]
       }
+      tickets: {
+        Row: {
+          attendee_name: string
+          checked_in_at: string | null
+          checked_in_by: string | null
+          code: string
+          created_at: string
+          event_id: string
+          id: string
+          is_demo: boolean
+          order_id: string
+          price_cents: number
+          seed_batch: string | null
+          status: string
+          ticket_type_id: string
+          user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          attendee_name?: string
+          checked_in_at?: string | null
+          checked_in_by?: string | null
+          code?: string
+          created_at?: string
+          event_id: string
+          id?: string
+          is_demo?: boolean
+          order_id: string
+          price_cents?: number
+          seed_batch?: string | null
+          status?: string
+          ticket_type_id: string
+          user_id?: string | null
+        }
+        Update: {
+          attendee_name?: string
+          checked_in_at?: string | null
+          checked_in_by?: string | null
+          code?: string
+          created_at?: string
+          event_id?: string
+          id?: string
+          is_demo?: boolean
+          order_id?: string
+          price_cents?: number
+          seed_batch?: string | null
+          status?: string
+          ticket_type_id?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tickets_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "events"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tickets_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tickets_ticket_type_id_fkey"
+            columns: ["ticket_type_id"]
+            isOneToOne: false
+            referencedRelation: "ticket_types"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
       videos: {
         Row: {
           artist_id: string | null
@@ -522,15 +791,102 @@ export type Database = {
           },
         ]
       }
+      waitlist_entries: {
+        Row: {
+          created_at: string
+          email: string
+          event_id: string
+          id: string
+          is_demo: boolean
+          name: string
+          quantity: number
+          seed_batch: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email: string
+          event_id: string
+          id?: string
+          is_demo?: boolean
+          name?: string
+          quantity?: number
+          seed_batch?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          event_id?: string
+          id?: string
+          is_demo?: boolean
+          name?: string
+          quantity?: number
+          seed_batch?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "waitlist_entries_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "events"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      admin_exists: { Args: Record<PropertyKey, never>; Returns: boolean }
+      admin_generate_synthetic: { Args: { p_count: number }; Returns: number }
+      admin_remove_demo_content: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      admin_remove_synthetic: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
+      check_discount: {
+        Args: { p_code: string; p_event: string }
+        Returns: number
+      }
+      check_in_ticket: { Args: { p_code: string }; Returns: Json }
+      claim_first_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+      my_event_ids: { Args: Record<PropertyKey, never>; Returns: string[] }
+      my_organizer_ids: { Args: Record<PropertyKey, never>; Returns: string[] }
+      place_order: {
+        Args: {
+          p_code: string
+          p_email: string
+          p_event: string
+          p_items: Json
+          p_name: string
+        }
+        Returns: string
+      }
+      request_refund: {
+        Args: { p_order: string; p_reason: string }
+        Returns: undefined
+      }
+      resolve_refund: {
+        Args: { p_approve: boolean; p_order: string }
+        Returns: undefined
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "organizer" | "user"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -657,6 +1013,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "organizer", "user"],
+    },
   },
 } as const
