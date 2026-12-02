@@ -15,7 +15,7 @@ export function Newsletter() {
       interests: f.getAll("interests").map(String), consent: f.get("consent") === "on",
     });
     setBusy(false);
-    if (error) return toast.error("We couldn't save your subscription. Please try again.");
+    if (error) { toast.error("We couldn't save your subscription. Please try again."); return; }
     setDone(true);
   }
   return (

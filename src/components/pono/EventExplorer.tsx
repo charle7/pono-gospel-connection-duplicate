@@ -19,8 +19,8 @@ export function filterEvents(events: EventSummary[], s: EventSearch) {
 }
 
 export function EventExplorer({ events, search, title, path }: { events: EventSummary[]; search: EventSearch; title: string; path: "/events" | "/event-tickets" }) {
-  const navigate = useNavigate({ from: path });
-  const set = (patch: Partial<EventSearch>) => navigate({ search: (prev) => ({ ...prev, ...patch }), replace: true });
+  const navigate = useNavigate();
+  const set = (patch: Partial<EventSearch>) => navigate({ to: path, search: { ...search, ...patch }, replace: true });
   const list = filterEvents(events, search);
   const input = "w-full rounded-lg border border-input bg-card px-3 py-2 text-sm";
   return (
@@ -39,7 +39,7 @@ export function EventExplorer({ events, search, title, path }: { events: EventSu
           {(["free", "featured", "available"] as const).map((k) => (
             <label key={k} className="flex items-center gap-2 text-sm"><input type="checkbox" checked={search[k]} onChange={(e) => set({ [k]: e.target.checked })} />{{ free: "Free events only", featured: "Featured only", available: "Tickets available" }[k]}</label>
           ))}
-          <button className="text-left text-sm font-semibold text-primary" onClick={() => navigate({ search: {}, replace: true })}>Clear filters</button>
+          <button className="text-left text-sm font-semibold text-primary" onClick={() => navigate({ to: path, search: {}, replace: true })}>Clear filters</button>
         </aside>
         <div className="min-w-0">
           <div className="mb-6 flex flex-wrap items-center gap-3">

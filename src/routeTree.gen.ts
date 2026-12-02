@@ -10,12 +10,36 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as AdvertiseRouteImport } from './routes/advertise'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as EventTicketsRouteImport } from './routes/event-tickets'
+import { Route as SubmitEventRouteImport } from './routes/submit-event'
+import { Route as VideosRouteImport } from './routes/videos'
+import { Route as ArtistsIndexRouteImport } from './routes/artists/index'
+import { Route as ArtistsSlugRouteImport } from './routes/artists/$slug'
 import { Route as EventsIndexRouteImport } from './routes/events/index'
+import { Route as EventsSlugRouteImport } from './routes/events/$slug'
+import { Route as LegalPageRouteImport } from './routes/legal/$page'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdvertiseRoute = AdvertiseRouteImport.update({
+  id: '/advertise',
+  path: '/advertise',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EventTicketsRoute = EventTicketsRouteImport.update({
@@ -23,39 +47,142 @@ const EventTicketsRoute = EventTicketsRouteImport.update({
   path: '/event-tickets',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SubmitEventRoute = SubmitEventRouteImport.update({
+  id: '/submit-event',
+  path: '/submit-event',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VideosRoute = VideosRouteImport.update({
+  id: '/videos',
+  path: '/videos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArtistsIndexRoute = ArtistsIndexRouteImport.update({
+  id: '/artists/',
+  path: '/artists/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArtistsSlugRoute = ArtistsSlugRouteImport.update({
+  id: '/artists/$slug',
+  path: '/artists/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EventsIndexRoute = EventsIndexRouteImport.update({
   id: '/events/',
   path: '/events/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EventsSlugRoute = EventsSlugRouteImport.update({
+  id: '/events/$slug',
+  path: '/events/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LegalPageRoute = LegalPageRouteImport.update({
+  id: '/legal/$page',
+  path: '/legal/$page',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/advertise': typeof AdvertiseRoute
+  '/contact': typeof ContactRoute
   '/event-tickets': typeof EventTicketsRoute
+  '/submit-event': typeof SubmitEventRoute
+  '/videos': typeof VideosRoute
+  '/artists/$slug': typeof ArtistsSlugRoute
+  '/events/$slug': typeof EventsSlugRoute
+  '/legal/$page': typeof LegalPageRoute
+  '/artists/': typeof ArtistsIndexRoute
   '/events/': typeof EventsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/advertise': typeof AdvertiseRoute
+  '/contact': typeof ContactRoute
   '/event-tickets': typeof EventTicketsRoute
+  '/submit-event': typeof SubmitEventRoute
+  '/videos': typeof VideosRoute
+  '/artists/$slug': typeof ArtistsSlugRoute
+  '/events/$slug': typeof EventsSlugRoute
+  '/legal/$page': typeof LegalPageRoute
+  '/artists': typeof ArtistsIndexRoute
   '/events': typeof EventsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/advertise': typeof AdvertiseRoute
+  '/contact': typeof ContactRoute
   '/event-tickets': typeof EventTicketsRoute
+  '/submit-event': typeof SubmitEventRoute
+  '/videos': typeof VideosRoute
+  '/artists/$slug': typeof ArtistsSlugRoute
+  '/events/$slug': typeof EventsSlugRoute
+  '/legal/$page': typeof LegalPageRoute
+  '/artists/': typeof ArtistsIndexRoute
   '/events/': typeof EventsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/event-tickets' | '/events/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/advertise'
+    | '/contact'
+    | '/event-tickets'
+    | '/submit-event'
+    | '/videos'
+    | '/artists/$slug'
+    | '/events/$slug'
+    | '/legal/$page'
+    | '/artists/'
+    | '/events/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/event-tickets' | '/events'
-  id: '__root__' | '/' | '/event-tickets' | '/events/'
+  to:
+    | '/'
+    | '/about'
+    | '/advertise'
+    | '/contact'
+    | '/event-tickets'
+    | '/submit-event'
+    | '/videos'
+    | '/artists/$slug'
+    | '/events/$slug'
+    | '/legal/$page'
+    | '/artists'
+    | '/events'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/advertise'
+    | '/contact'
+    | '/event-tickets'
+    | '/submit-event'
+    | '/videos'
+    | '/artists/$slug'
+    | '/events/$slug'
+    | '/legal/$page'
+    | '/artists/'
+    | '/events/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  AdvertiseRoute: typeof AdvertiseRoute
+  ContactRoute: typeof ContactRoute
   EventTicketsRoute: typeof EventTicketsRoute
+  SubmitEventRoute: typeof SubmitEventRoute
+  VideosRoute: typeof VideosRoute
+  ArtistsSlugRoute: typeof ArtistsSlugRoute
+  EventsSlugRoute: typeof EventsSlugRoute
+  LegalPageRoute: typeof LegalPageRoute
+  ArtistsIndexRoute: typeof ArtistsIndexRoute
   EventsIndexRoute: typeof EventsIndexRoute
 }
 
@@ -68,11 +195,60 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/advertise': {
+      id: '/advertise'
+      path: '/advertise'
+      fullPath: '/advertise'
+      preLoaderRoute: typeof AdvertiseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/event-tickets': {
       id: '/event-tickets'
       path: '/event-tickets'
       fullPath: '/event-tickets'
       preLoaderRoute: typeof EventTicketsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/submit-event': {
+      id: '/submit-event'
+      path: '/submit-event'
+      fullPath: '/submit-event'
+      preLoaderRoute: typeof SubmitEventRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/videos': {
+      id: '/videos'
+      path: '/videos'
+      fullPath: '/videos'
+      preLoaderRoute: typeof VideosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/artists/': {
+      id: '/artists/'
+      path: '/artists'
+      fullPath: '/artists/'
+      preLoaderRoute: typeof ArtistsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/artists/$slug': {
+      id: '/artists/$slug'
+      path: '/artists/$slug'
+      fullPath: '/artists/$slug'
+      preLoaderRoute: typeof ArtistsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/events/': {
@@ -82,12 +258,35 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EventsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/events/$slug': {
+      id: '/events/$slug'
+      path: '/events/$slug'
+      fullPath: '/events/$slug'
+      preLoaderRoute: typeof EventsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/legal/$page': {
+      id: '/legal/$page'
+      path: '/legal/$page'
+      fullPath: '/legal/$page'
+      preLoaderRoute: typeof LegalPageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  AdvertiseRoute: AdvertiseRoute,
+  ContactRoute: ContactRoute,
   EventTicketsRoute: EventTicketsRoute,
+  SubmitEventRoute: SubmitEventRoute,
+  VideosRoute: VideosRoute,
+  ArtistsSlugRoute: ArtistsSlugRoute,
+  EventsSlugRoute: EventsSlugRoute,
+  LegalPageRoute: LegalPageRoute,
+  ArtistsIndexRoute: ArtistsIndexRoute,
   EventsIndexRoute: EventsIndexRoute,
 }
 export const routeTree = rootRouteImport

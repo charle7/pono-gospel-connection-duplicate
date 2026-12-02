@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Every seeded sample row carries is_demo=true and seed_batch, so demo content can be removed without touching real data.
+- Public reads go through server functions in src/lib/pono.functions.ts using a publishable-key client; event availability is computed from ticket_types in src/lib/pono.ts, never stored.
+- Brand colours live as tokens in src/styles.css (ink, gold, primary purple); components never hard-code colours.
