@@ -26,7 +26,11 @@ export type Database = {
           id: string
           is_demo: boolean
           name: string
+          photo_attribution: string | null
+          photo_license: string | null
+          photo_source_url: string | null
           photo_url: string | null
+          publication_status: string
           seed_batch: string | null
           slug: string
           sort_order: number
@@ -43,7 +47,11 @@ export type Database = {
           id?: string
           is_demo?: boolean
           name: string
+          photo_attribution?: string | null
+          photo_license?: string | null
+          photo_source_url?: string | null
           photo_url?: string | null
+          publication_status?: string
           seed_batch?: string | null
           slug: string
           sort_order?: number
@@ -59,7 +67,11 @@ export type Database = {
           id?: string
           is_demo?: boolean
           name?: string
+          photo_attribution?: string | null
+          photo_license?: string | null
+          photo_source_url?: string | null
           photo_url?: string | null
+          publication_status?: string
           seed_batch?: string | null
           slug?: string
           sort_order?: number
@@ -731,6 +743,45 @@ export type Database = {
         }
         Relationships: []
       }
+      video_verification_checks: {
+        Row: {
+          check_type: string
+          checked_at: string
+          details: string
+          error_code: number | null
+          id: string
+          status: string
+          video_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          check_type: string
+          checked_at?: string
+          details?: string
+          error_code?: number | null
+          id?: string
+          status: string
+          video_id: string
+        }
+        Update: {
+          check_type?: string
+          checked_at?: string
+          details?: string
+          error_code?: number | null
+          id?: string
+          status?: string
+          video_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "video_verification_checks_video_id_fkey"
+            columns: ["video_id"]
+            isOneToOne: false
+            referencedRelation: "videos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       videos: {
         Row: {
           artist_id: string | null
@@ -741,12 +792,18 @@ export type Database = {
           featured: boolean
           id: string
           is_demo: boolean
+          last_checked_at: string | null
+          last_playback_error: string | null
+          last_verified_at: string | null
           published: boolean
           seed_batch: string | null
           sort_order: number
           thumbnail_url: string | null
           title: string
+          verification_status: string
           video_url: string | null
+          youtube_embed_url: string | null
+          youtube_video_id: string | null
         }
         ComputedFields: never
         Insert: {
@@ -758,12 +815,18 @@ export type Database = {
           featured?: boolean
           id?: string
           is_demo?: boolean
+          last_checked_at?: string | null
+          last_playback_error?: string | null
+          last_verified_at?: string | null
           published?: boolean
           seed_batch?: string | null
           sort_order?: number
           thumbnail_url?: string | null
           title: string
+          verification_status?: string
           video_url?: string | null
+          youtube_embed_url?: string | null
+          youtube_video_id?: string | null
         }
         Update: {
           artist_id?: string | null
@@ -774,12 +837,18 @@ export type Database = {
           featured?: boolean
           id?: string
           is_demo?: boolean
+          last_checked_at?: string | null
+          last_playback_error?: string | null
+          last_verified_at?: string | null
           published?: boolean
           seed_batch?: string | null
           sort_order?: number
           thumbnail_url?: string | null
           title?: string
+          verification_status?: string
           video_url?: string | null
+          youtube_embed_url?: string | null
+          youtube_video_id?: string | null
         }
         Relationships: [
           {

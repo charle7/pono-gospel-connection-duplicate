@@ -6,6 +6,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Analytics, DemoData, DiscountCodes, Inbox, People } from "@/components/pono/admin/Panels";
 import { ContentEditor } from "@/components/pono/admin/ContentEditor";
+import { VideoManager } from "@/components/pono/admin/VideoManager";
 import { RefundQueue } from "@/components/pono/RefundQueue";
 import { CheckInScanner } from "@/components/pono/CheckInScanner";
 
@@ -41,7 +42,7 @@ function Admin() {
       <h1 className="text-4xl font-bold">Super admin</h1>
       <Tabs defaultValue="overview" className="mt-6">
         <TabsList className="flex h-auto flex-wrap justify-start">
-          {[["overview", "Overview"], ["events", "Events"], ["media", "Artists & videos"], ["banners", "Banners & sponsors"], ["codes", "Discount codes"], ["orders", "Refunds & check-in"], ["inbox", "Inbox"], ["people", "People"], ["demo", "Demo data"]].map(([v, l]) => <TabsTrigger key={v} value={v!}>{l}</TabsTrigger>)}
+          {[["overview", "Overview"], ["events", "Events"], ["media", "Media library"], ["banners", "Banners & sponsors"], ["codes", "Discount codes"], ["orders", "Refunds & check-in"], ["inbox", "Inbox"], ["people", "People"], ["demo", "Demo data"]].map(([v, l]) => <TabsTrigger key={v} value={v!}>{l}</TabsTrigger>)}
         </TabsList>
         <TabsContent value="overview" className="mt-6"><Analytics /></TabsContent>
         <TabsContent value="events" className="mt-6">
@@ -51,11 +52,10 @@ function Admin() {
         </TabsContent>
         <TabsContent value="media" className="mt-6 grid gap-10">
           <ContentEditor table="artists" title="Artists" labelKey="name" fields={[
-            { key: "photo_url", label: "Photo URL", kind: "text" }, { key: "cover_url", label: "Cover URL", kind: "text" },
+            { key: "photo_url", label: "Photo URL", kind: "text" }, { key: "photo_attribution", label: "Photo credit", kind: "text" },
+            { key: "photo_license", label: "Photo license", kind: "text" }, { key: "publication_status", label: "Publication", kind: "select", options: ["published", "draft"] },
             { key: "featured", label: "Featured", kind: "bool" }, { key: "booking_available", label: "Booking open", kind: "bool" }]} />
-          <ContentEditor table="videos" title="Videos" labelKey="title" fields={[
-            { key: "video_url", label: "Video file or YouTube URL", kind: "text" }, { key: "thumbnail_url", label: "Thumbnail URL", kind: "text" },
-            { key: "featured", label: "Featured", kind: "bool" }, { key: "published", label: "Published", kind: "bool" }]} />
+          <VideoManager />
         </TabsContent>
         <TabsContent value="banners" className="mt-6 grid gap-10">
           <ContentEditor table="hero_slides" title="Home page banners" labelKey="image_url" fields={[

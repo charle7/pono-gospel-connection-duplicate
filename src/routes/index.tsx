@@ -79,8 +79,8 @@ function Index() {
       </section>
 
       <section className="container-pono mt-24">
-        <SectionHead kicker="Watch" title="Featured videos" link={{ to: "/videos", label: "Open the video gallery" }} />
-        <div className="mt-8 grid gap-6 md:grid-cols-3">{data.videos.map((v) => <VideoCard key={v.id} video={v} large />)}</div>
+        <SectionHead kicker="Watch" title="Featured Gospel Videos" link={{ to: "/videos", label: "View All Videos" }} />
+        <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">{data.videos.map((v) => <VideoCard key={v.id} video={v} large />)}</div>
       </section>
 
       <section className="container-pono mt-24">

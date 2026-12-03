@@ -8,8 +8,8 @@ export const getHome = createServerFn({ method: "GET" }).handler(async () => {
   const db = publicDb();
   const [events, artists, videos, sponsors, slides] = await Promise.all([
     db.from("events").select(EVENT_COLS).order("starts_at"),
-    db.from("artists").select("*").eq("featured", true).order("sort_order").limit(6),
-    db.from("videos").select("*").eq("featured", true).order("sort_order").limit(3),
+    db.from("artists").select("*").eq("featured", true).eq("publication_status", "published").order("sort_order").limit(6),
+    db.from("videos").select("*, artists(name,slug,genre)").eq("featured", true).eq("published", true).order("sort_order").limit(6),
     db.from("sponsors").select("*").order("sort_order"),
     db.from("hero_slides").select("*, events(" + EVENT_COLS + ", description)").order("sort_order"),
   ]);
@@ -43,7 +43,7 @@ export const getEvent = createServerFn({ method: "GET" })
   });
 
 export const listArtists = createServerFn({ method: "GET" }).handler(async () => {
-  const { data } = await publicDb().from("artists").select("*").order("sort_order");
+  const { data } = await publicDb().from("artists").select("*").eq("publication_status", "published").order("sort_order").limit(200);
   return (data ?? []) as Artist[];
 });
 
@@ -51,17 +51,18 @@ export const getArtist = createServerFn({ method: "GET" })
   .inputValidator((d) => z.object({ slug: z.string().max(200) }).parse(d))
   .handler(async ({ data }) => {
     const db = publicDb();
-    const { data: a } = await db.from("artists").select("*").eq("slug", data.slug).maybeSingle();
+    const { data: a } = await db.from("artists").select("*").eq("slug", data.slug).eq("publication_status", "published").maybeSingle();
     if (!a) throw notFound();
-    const [{ data: links }, { data: vids }] = await Promise.all([
+    const [{ data: links }, { data: vids }, { data: related }] = await Promise.all([
       db.from("event_artists").select("events(" + EVENT_COLS + ")").eq("artist_id", a.id),
-      db.from("videos").select("*").eq("artist_id", a.id),
+      db.from("videos").select("*, artists(name,slug,genre)").eq("artist_id", a.id).eq("published", true).order("sort_order").limit(50),
+      db.from("artists").select("id,slug,name,genre,city,photo_url").eq("publication_status", "published").eq("genre", a.genre).neq("id", a.id).order("sort_order").limit(4),
     ]);
     const events = ((links ?? []) as unknown as { events: EventSummary | null }[]).flatMap((l) => (l.events ? [l.events] : []));
-    return { artist: a as Artist, events, videos: (vids ?? []) as Video[] };
+    return { artist: a as Artist, events, videos: (vids ?? []) as Video[], related: (related ?? []) as Artist[] };
   });
 
 export const listVideos = createServerFn({ method: "GET" }).handler(async () => {
-  const { data } = await publicDb().from("videos").select("*, artists(name,slug)").order("sort_order");
+  const { data } = await publicDb().from("videos").select("*, artists(name,slug,genre)").eq("published", true).order("sort_order").limit(200);
   return (data ?? []) as Video[];
 });

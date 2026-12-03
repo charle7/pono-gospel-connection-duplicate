@@ -28,6 +28,7 @@ import { Route as ArtistsSlugRouteImport } from './routes/artists/$slug'
 import { Route as EventsIndexRouteImport } from './routes/events/index'
 import { Route as EventsSlugRouteImport } from './routes/events/$slug'
 import { Route as LegalPageRouteImport } from './routes/legal/$page'
+import { Route as ApiPublicVideoHealthRouteImport } from './routes/api/public/video-health'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -123,6 +124,11 @@ const LegalPageRoute = LegalPageRouteImport.update({
   path: '/legal/$page',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicVideoHealthRoute = ApiPublicVideoHealthRouteImport.update({
+  id: '/api/public/video-health',
+  path: '/api/public/video-health',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -143,6 +149,7 @@ export interface FileRoutesByFullPath {
   '/legal/$page': typeof LegalPageRoute
   '/artists/': typeof ArtistsIndexRoute
   '/events/': typeof EventsIndexRoute
+  '/api/public/video-health': typeof ApiPublicVideoHealthRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -163,6 +170,7 @@ export interface FileRoutesByTo {
   '/legal/$page': typeof LegalPageRoute
   '/artists': typeof ArtistsIndexRoute
   '/events': typeof EventsIndexRoute
+  '/api/public/video-health': typeof ApiPublicVideoHealthRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -185,6 +193,7 @@ export interface FileRoutesById {
   '/legal/$page': typeof LegalPageRoute
   '/artists/': typeof ArtistsIndexRoute
   '/events/': typeof EventsIndexRoute
+  '/api/public/video-health': typeof ApiPublicVideoHealthRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -207,6 +216,7 @@ export interface FileRouteTypes {
     | '/legal/$page'
     | '/artists/'
     | '/events/'
+    | '/api/public/video-health'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -227,6 +237,7 @@ export interface FileRouteTypes {
     | '/legal/$page'
     | '/artists'
     | '/events'
+    | '/api/public/video-health'
   id:
     | '__root__'
     | '/'
@@ -248,6 +259,7 @@ export interface FileRouteTypes {
     | '/legal/$page'
     | '/artists/'
     | '/events/'
+    | '/api/public/video-health'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -266,6 +278,7 @@ export interface RootRouteChildren {
   LegalPageRoute: typeof LegalPageRoute
   ArtistsIndexRoute: typeof ArtistsIndexRoute
   EventsIndexRoute: typeof EventsIndexRoute
+  ApiPublicVideoHealthRoute: typeof ApiPublicVideoHealthRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -403,6 +416,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LegalPageRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/video-health': {
+      id: '/api/public/video-health'
+      path: '/api/public/video-health'
+      fullPath: '/api/public/video-health'
+      preLoaderRoute: typeof ApiPublicVideoHealthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -439,6 +459,7 @@ const rootRouteChildren: RootRouteChildren = {
   LegalPageRoute: LegalPageRoute,
   ArtistsIndexRoute: ArtistsIndexRoute,
   EventsIndexRoute: EventsIndexRoute,
+  ApiPublicVideoHealthRoute: ApiPublicVideoHealthRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

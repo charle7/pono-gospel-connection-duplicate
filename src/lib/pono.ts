@@ -10,8 +10,8 @@ export type EventDetail = EventSummary & {
   organizers: { name: string; description: string; city: string; email: string } | null;
   event_artists: { artists: { id: string; slug: string; name: string; genre: string; photo_url: string | null } | null }[];
 };
-export type Artist = { id: string; slug: string; name: string; genre: string; city: string; bio: string; photo_url: string | null; cover_url: string | null; booking_available: boolean; featured: boolean };
-export type Video = { id: string; title: string; description: string; category: string; duration: string; thumbnail_url: string | null; video_url: string | null; artist_id: string | null; artists?: { name: string; slug: string } | null };
+export type Artist = { id: string; slug: string; name: string; genre: string; city: string; bio: string; photo_url: string | null; cover_url: string | null; booking_available: boolean; featured: boolean; photo_source_url?: string | null; photo_attribution?: string | null; photo_license?: string | null; publication_status?: string };
+export type Video = { id: string; title: string; description: string; category: string; duration: string; thumbnail_url: string | null; video_url: string | null; artist_id: string | null; featured?: boolean; published?: boolean; sort_order?: number; youtube_video_id?: string | null; youtube_embed_url?: string | null; verification_status?: string; last_verified_at?: string | null; last_checked_at?: string | null; last_playback_error?: string | null; artists?: { name: string; slug: string; genre?: string } | null };
 export type Sponsor = { id: string; name: string; industry: string; tagline: string; tier: string };
 export type HeroSlide = { id: string; image_url: string; video_url: string | null; events: (EventSummary & { description: string }) | null };
 
