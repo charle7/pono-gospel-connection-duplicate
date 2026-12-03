@@ -3,15 +3,14 @@ import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 import { useEffect, useRef, useState } from "react";
 import { formatDate, formatTime, fromPrice, type HeroSlide } from "@/lib/pono";
+import { publicSiteUrl } from "@/lib/site";
 
 export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
   const items = slides.filter((s) => s.events);
   const [i, setI] = useState(0);
   const [playing, setPlaying] = useState(true);
-  const [origin, setOrigin] = useState("");
   const touch = useRef(0);
   useEffect(() => {
-    setOrigin(window.location.origin);
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(false);
   }, []);
   useEffect(() => {
@@ -23,6 +22,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
   const go = (d: number) => setI((n) => (n + d + items.length) % items.length);
   const cur = items[i]!;
   const ev = cur.events!;
+  const ticketUrl = publicSiteUrl(`/events/${ev.slug}#tickets`);
   return (
     <section
       aria-roledescription="carousel"
@@ -51,8 +51,8 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
             <Link to="/events/$slug" params={{ slug: ev.slug }} className="rounded-full border border-ink-foreground/40 px-6 py-3 font-semibold hover:bg-ink-foreground/10">Learn More</Link>
           </div>
         </div>
-        <div className="hidden rounded-2xl bg-card p-4 text-card-foreground lg:block">
-          <QRCodeSVG value={`${origin}/events/${ev.slug}#tickets`} size={132} aria-label={`QR code for ${ev.title} tickets`} />
+        <div className="hidden rounded-2xl bg-card p-4 text-card-foreground lg:block" data-ticket-url={ticketUrl}>
+          <QRCodeSVG value={ticketUrl} size={132} aria-label={`QR code for ${ev.title} tickets`} />
           <p className="mt-2 text-center text-xs font-medium">Scan for tickets</p>
         </div>
       </div>

@@ -2,9 +2,10 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { QRCodeSVG } from "qrcode.react";
 import { CalendarDays, MapPin, Share2, CalendarPlus, Accessibility, Users } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { toast } from "sonner";
 import { getEvent } from "@/lib/pono.functions";
+import { publicSiteUrl } from "@/lib/site";
 import { availability, canBuy, formatDate, formatPrice, formatTime, fromPrice } from "@/lib/pono";
 import { StatusBadge } from "@/components/pono/StatusBadge";
 import { EventCard } from "@/components/pono/EventCard";
@@ -39,15 +40,15 @@ function EventPage() {
   const { slug } = Route.useParams();
   const { data: { event: e, related } } = useSuspenseQuery(eventQuery(slug));
   const a = availability(e);
-  const [url, setUrl] = useState("");
   const [qty, setQty] = useState<Record<string, number>>({});
-  useEffect(() => setUrl(window.location.href.split("#")[0] ?? ""), []);
   const tickets = [...e.ticket_types].sort((x, y) => x.sort_order - y.sort_order);
   const total = tickets.reduce((s, t) => s + (qty[t.id] ?? 0) * t.price_cents, 0);
   const count = Object.values(qty).reduce((s, n) => s + n, 0);
+  const pageUrl = publicSiteUrl(`/events/${e.slug}`);
+  const ticketUrl = `${pageUrl}#tickets`;
   const share = async () => {
-    if (navigator.share) await navigator.share({ title: e.title, url }).catch(() => undefined);
-    else { await navigator.clipboard.writeText(url); toast.success("Event link copied"); }
+    if (navigator.share) await navigator.share({ title: e.title, url: pageUrl }).catch(() => undefined);
+    else { await navigator.clipboard.writeText(pageUrl); toast.success("Event link copied"); }
   };
   return (
     <>
@@ -136,8 +137,8 @@ function EventPage() {
           </div>
           <div className="mt-4 flex justify-between border-t border-border pt-4 font-semibold"><span>Total</span><span>{count ? `${formatPrice(total)}${total ? " CAD" : ""}` : "$0"}</span></div>
           <CheckoutPanel eventId={e.id} availability={a} qty={qty} total={total} count={count} onDone={() => setQty({})} />
-          <div className="mt-6 flex items-center gap-4 rounded-xl bg-muted p-3">
-            {url && <QRCodeSVG value={url + "#tickets"} size={72} aria-label="QR code for this event page" />}
+          <div className="mt-6 flex items-center gap-4 rounded-xl bg-muted p-3" data-ticket-url={ticketUrl}>
+            <QRCodeSVG value={ticketUrl} size={72} aria-label="QR code for this event page" />
             <p className="text-xs text-muted-foreground">Scan to open this event's ticket page on your phone.</p>
           </div>
         </aside>
