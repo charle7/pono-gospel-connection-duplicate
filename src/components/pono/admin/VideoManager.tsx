@@ -129,7 +129,7 @@ export function VideoManager() {
         {videos.data?.map((v) => {
           const checks = (history.data ?? []).filter((h) => h.video_id === v.id).slice(0, 3);
           return (
-            <form key={v.id} onSubmit={(e) => { e.preventDefault(); save.mutate({ video: v, f: new FormData(e.currentTarget) }); }} className="rounded-2xl border border-border bg-card p-4">
+            <form key={`${v.id}-${v.video_url}-${v.title}-${v.sort_order}-${v.verification_status}-${artists.data?.length ?? 0}`} onSubmit={(e) => { e.preventDefault(); const form = e.currentTarget; save.mutate({ video: v, f: new FormData(form) }, { onSuccess: () => form.reset() }); }} className="rounded-2xl border border-border bg-card p-4">
               <div className="flex flex-wrap items-center justify-between gap-2"><p className="font-semibold">{v.artists?.name ?? "No artist"} — {v.title}</p><span className="rounded-full bg-secondary px-3 py-1 text-xs font-semibold">{VIDEO_STATUS_LABELS[v.verification_status] ?? v.verification_status}</span></div>
               <div className="mt-3 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
                 <label className="grid gap-1 text-xs">Title<input name="title" defaultValue={v.title} required className={inputCls} /></label>
@@ -139,7 +139,7 @@ export function VideoManager() {
                 <label className="grid gap-1 text-xs">Verification<select name="verification_status" defaultValue={v.verification_status} className={inputCls}>{Object.entries(VIDEO_STATUS_LABELS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
                 <div className="flex flex-wrap items-center gap-4 text-sm"><label className="flex items-center gap-2"><input type="checkbox" name="featured" defaultChecked={v.featured} />Featured</label><label className="flex items-center gap-2"><input type="checkbox" name="published" defaultChecked={v.published} />Published</label></div>
               </div>
-              <div className="mt-3 flex flex-wrap gap-2"><button className={btn} disabled={save.isPending}>Save</button><button type="button" className={outline} onClick={() => setPreview(v)}><Play className="mr-2 inline size-4" />Test Video</button>{v.video_url && <a href={v.video_url} target="_blank" rel="noreferrer" className={outline}>Open YouTube</a>}</div>
+              <div className="mt-3 flex flex-wrap gap-2"><button className={btn} disabled={save.isPending || !artists.data}>Save</button><button type="button" className={outline} onClick={() => setPreview(v)}><Play className="mr-2 inline size-4" />Test Video</button>{v.video_url && <a href={v.video_url} target="_blank" rel="noreferrer" className={outline}>Open YouTube</a>}</div>
               <p className="mt-2 text-xs text-muted-foreground">ID: {v.youtube_video_id ?? "—"} · Last checked: {v.last_checked_at ? new Date(v.last_checked_at).toLocaleString("en-CA") : "Never"}{v.last_playback_error ? ` · ${v.last_playback_error}` : ""}</p>
               {checks.length > 0 && <details className="mt-2 text-xs"><summary className="cursor-pointer font-semibold">Verification history</summary><ul className="mt-2 grid gap-1 text-muted-foreground">{checks.map((h) => <li key={h.id}>{new Date(h.checked_at).toLocaleString("en-CA")} · {h.check_type} · {VIDEO_STATUS_LABELS[h.status] ?? h.status} — {h.details}</li>)}</ul></details>}
             </form>

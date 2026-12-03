@@ -67,8 +67,8 @@ function Index() {
           <div className="mt-10 grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-6">
             {data.artists.map((a) => (
               <Link key={a.id} to="/artists/$slug" params={{ slug: a.slug }} className="group">
-                <div className="aspect-square overflow-hidden rounded-full ring-2 ring-gold/40 transition group-hover:ring-gold">
-                  {a.photo_url && <img src={a.photo_url} alt={a.name} loading="lazy" className="h-full w-full object-cover" />}
+                <div className="aspect-square overflow-hidden rounded-full bg-secondary ring-2 ring-gold/40 transition group-hover:ring-gold">
+                  {a.photo_url ? <img src={a.photo_url} alt={a.name} loading="lazy" className="h-full w-full object-cover" /> : <div className="grid h-full place-items-center font-display text-4xl font-bold text-primary">{a.name.split(" ").map((p) => p[0]).join("").slice(0, 2)}</div>}
                 </div>
                 <p className="mt-3 text-center font-semibold">{a.name}</p>
                 <p className="text-center text-xs text-gold">{a.genre}</p>

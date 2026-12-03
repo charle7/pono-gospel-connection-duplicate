@@ -8,6 +8,7 @@ export type PlaybackResult = { ok: true } | { ok: false; code: number; message: 
 type Player = { destroy: () => void; getIframe: () => HTMLIFrameElement };
 type PlayerOptions = {
   videoId: string;
+  host: string;
   playerVars: Record<string, string | number>;
   events: {
     onReady: () => void;
@@ -72,6 +73,7 @@ export function GospelVideoPlayer({ video, autoStart = false, onResult }: { vide
       if (disposed || !mount.current) return;
       player = new YT.Player(mount.current, {
         videoId: id,
+        host: "https://www.youtube-nocookie.com",
         playerVars: { autoplay: 1, rel: 0, playsinline: 1, enablejsapi: 1, origin: window.location.origin },
         events: {
           onReady: () => {

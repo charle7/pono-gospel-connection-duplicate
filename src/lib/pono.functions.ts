@@ -56,10 +56,10 @@ export const getArtist = createServerFn({ method: "GET" })
     const [{ data: links }, { data: vids }, { data: related }] = await Promise.all([
       db.from("event_artists").select("events(" + EVENT_COLS + ")").eq("artist_id", a.id),
       db.from("videos").select("*, artists(name,slug,genre)").eq("artist_id", a.id).eq("published", true).order("sort_order").limit(50),
-      db.from("artists").select("id,slug,name,genre,city,photo_url").eq("publication_status", "published").eq("genre", a.genre).neq("id", a.id).order("sort_order").limit(4),
+      db.from("artists").select("id,slug,name,genre,city,photo_url").eq("publication_status", "published").neq("id", a.id).order("featured", { ascending: false }).order("sort_order").limit(12),
     ]);
     const events = ((links ?? []) as unknown as { events: EventSummary | null }[]).flatMap((l) => (l.events ? [l.events] : []));
-    return { artist: a as Artist, events, videos: (vids ?? []) as Video[], related: (related ?? []) as Artist[] };
+    return { artist: a as Artist, events, videos: (vids ?? []) as Video[], related: ((related ?? []) as Artist[]).slice(0, 4) };
   });
 
 export const listVideos = createServerFn({ method: "GET" }).handler(async () => {

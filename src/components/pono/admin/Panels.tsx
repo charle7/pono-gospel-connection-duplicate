@@ -180,7 +180,7 @@ export function DemoData() {
       }
       const syn = await supabase.from("orders").select("id", { count: "exact", head: true }).eq("seed_batch", "synthetic");
       const realOrders = await supabase.from("orders").select("id", { count: "exact", head: true }).eq("is_demo", false);
-      const vids = await supabase.from("videos").select("id", { count: "exact", head: true }).not("video_url", "is", null);
+      const vids = await supabase.from("videos").select("id", { count: "exact", head: true }).eq("verification_status", "verified");
       return { out, synthetic: syn.count ?? 0, realOrders: realOrders.count ?? 0, videosWithFiles: vids.count ?? 0 };
     },
   });
@@ -198,7 +198,7 @@ export function DemoData() {
   const checks = c ? [
     { ok: demoLeft === 0, label: demoLeft === 0 ? "No sample content left" : `${demoLeft} sample records still live` },
     { ok: c.out["events"]!.real > 0, label: `${c.out["events"]!.real} real events published` },
-    { ok: c.videosWithFiles > 0, label: `${c.videosWithFiles} videos have a playable file` },
+    { ok: c.videosWithFiles > 0, label: `${c.videosWithFiles} videos verified playing in the preview` },
     { ok: false, label: "Card payments run in test mode (no real money yet)" },
   ] : [];
   return (

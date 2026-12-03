@@ -27,7 +27,7 @@ export function Header() {
     <header className="sticky top-0 z-40 bg-ink text-ink-foreground">
       <div className="border-b border-sidebar-border bg-ink-2 text-xs">
         <div className="container-pono flex items-center justify-between gap-3 py-1.5">
-          <p className="truncate opacity-80">Demo preview: all events, artists and sponsors shown are fictional samples.</p>
+          <p className="truncate opacity-80">Demo preview: events and sponsors are samples; artist videos are real YouTube uploads.</p>
           <div className="flex shrink-0 items-center gap-3">
           {user && <Link to="/account" className="opacity-80 hover:opacity-100">Account</Link>}
           {isOrganizer && <Link to="/organizer" className="opacity-80 hover:opacity-100">Organizer</Link>}
