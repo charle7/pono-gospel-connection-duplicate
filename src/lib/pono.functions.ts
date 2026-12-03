@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { notFound } from "@tanstack/react-router";
 import { z } from "zod";
 import { publicDb, EVENT_COLS } from "./pono.server";
+import { withHostedMediaUrls } from "./media";
 import type { EventSummary, Artist, Video, Sponsor, EventDetail, HeroSlide } from "./pono";
 
 export const getHome = createServerFn({ method: "GET" }).handler(async () => {
@@ -13,18 +14,18 @@ export const getHome = createServerFn({ method: "GET" }).handler(async () => {
     db.from("sponsors").select("*").order("sort_order"),
     db.from("hero_slides").select("*, events(" + EVENT_COLS + ", description)").order("sort_order"),
   ]);
-  return {
+  return withHostedMediaUrls({
     events: (events.data ?? []) as unknown as EventSummary[],
     artists: (artists.data ?? []) as Artist[],
     videos: (videos.data ?? []) as Video[],
     sponsors: (sponsors.data ?? []) as Sponsor[],
     slides: (slides.data ?? []) as unknown as HeroSlide[],
-  };
+  });
 });
 
 export const listEvents = createServerFn({ method: "GET" }).handler(async () => {
   const { data } = await publicDb().from("events").select(EVENT_COLS).order("starts_at");
-  return (data ?? []) as unknown as EventSummary[];
+  return withHostedMediaUrls((data ?? []) as unknown as EventSummary[]);
 });
 
 export const getEvent = createServerFn({ method: "GET" })
@@ -39,12 +40,12 @@ export const getEvent = createServerFn({ method: "GET" })
     if (!ev) throw notFound();
     const e = ev as unknown as EventDetail;
     const { data: related } = await db.from("events").select(EVENT_COLS).neq("id", e.id).or(`category.eq.${e.category},city.eq.${e.city}`).limit(4);
-    return { event: e, related: (related ?? []) as unknown as EventSummary[] };
+    return withHostedMediaUrls({ event: e, related: (related ?? []) as unknown as EventSummary[] });
   });
 
 export const listArtists = createServerFn({ method: "GET" }).handler(async () => {
   const { data } = await publicDb().from("artists").select("*").eq("publication_status", "published").order("sort_order").limit(200);
-  return (data ?? []) as Artist[];
+  return withHostedMediaUrls((data ?? []) as Artist[]);
 });
 
 export const getArtist = createServerFn({ method: "GET" })
@@ -59,10 +60,10 @@ export const getArtist = createServerFn({ method: "GET" })
       db.from("artists").select("id,slug,name,genre,city,photo_url").eq("publication_status", "published").neq("id", a.id).order("featured", { ascending: false }).order("sort_order").limit(12),
     ]);
     const events = ((links ?? []) as unknown as { events: EventSummary | null }[]).flatMap((l) => (l.events ? [l.events] : []));
-    return { artist: a as Artist, events, videos: (vids ?? []) as Video[], related: ((related ?? []) as Artist[]).slice(0, 4) };
+    return withHostedMediaUrls({ artist: a as Artist, events, videos: (vids ?? []) as Video[], related: ((related ?? []) as Artist[]).slice(0, 4) });
   });
 
 export const listVideos = createServerFn({ method: "GET" }).handler(async () => {
   const { data } = await publicDb().from("videos").select("*, artists(name,slug,genre)").eq("published", true).order("sort_order").limit(200);
-  return (data ?? []) as Video[];
+  return withHostedMediaUrls((data ?? []) as Video[]);
 });
