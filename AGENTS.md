@@ -38,3 +38,4 @@ use the editor.
 - Roles live in user_roles (admin/organizer/user); organizer access to events comes from organizer_members via my_event_ids(). The first signed-in person can claim admin only while none exists (claim_first_admin).
 - Checkout is test mode (payment_mode='test') until a payment provider is connected; place_order is the single place an order is created.
 - Synthetic orders carry seed_batch='synthetic' and is_demo=true; admin_remove_synthetic reverses their ticket counts.
+- vite.config.ts switches Nitro to the "vercel" preset when VERCEL is set, and publicDb() falls back to the publishable URL/key, so Vercel deploys need no env vars (user avoids paid Vercel env features).

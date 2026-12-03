@@ -1,9 +1,15 @@
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 
+// Publishable (public) values, used when the host (e.g. Vercel) passes no env vars at runtime.
+const FALLBACK_URL = "https://kqgpgcihigpecumdkyhc.supabase.co";
+const FALLBACK_KEY = "sb_publishable_veAob9ZZtp62ZKUIX9R20A_Xt6GtHPA";
+
 export function publicDb() {
-  const key = process.env["SUPABASE_PUBLISHABLE_KEY"]!;
-  return createClient<Database>(process.env["SUPABASE_URL"]!, key, {
+  const key =
+    process.env["SUPABASE_PUBLISHABLE_KEY"] || import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"] || FALLBACK_KEY;
+  const url = process.env["SUPABASE_URL"] || import.meta.env["VITE_SUPABASE_URL"] || FALLBACK_URL;
+  return createClient<Database>(url, key, {
     auth: { storage: undefined, persistSession: false, autoRefreshToken: false },
     global: {
       fetch: (input, init) => {
