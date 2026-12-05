@@ -1,0 +1,1 @@
+ALTER TABLE public.media_assets ADD CONSTRAINT media_assets_publish_rights_check CHECK (publication_status <> 'published' OR rights_status = 'approved');

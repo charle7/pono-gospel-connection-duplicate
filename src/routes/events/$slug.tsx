@@ -11,6 +11,7 @@ import { StatusBadge } from "@/components/pono/StatusBadge";
 import { EventCard } from "@/components/pono/EventCard";
 import { CheckoutPanel } from "@/components/pono/CheckoutPanel";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { MediaGallery } from "@/components/pono/MediaGallery";
 
 const eventQuery = (slug: string) => queryOptions({ queryKey: ["event", slug], queryFn: () => getEvent({ data: { slug } }) });
 
@@ -38,7 +39,7 @@ function gcal(e: { title: string; starts_at: string; ends_at: string; venue: str
 
 function EventPage() {
   const { slug } = Route.useParams();
-  const { data: { event: e, related } } = useSuspenseQuery(eventQuery(slug));
+  const { data: { event: e, related, media } } = useSuspenseQuery(eventQuery(slug));
   const a = availability(e);
   const [qty, setQty] = useState<Record<string, number>>({});
   const tickets = [...e.ticket_types].sort((x, y) => x.sort_order - y.sort_order);
@@ -88,6 +89,11 @@ function EventPage() {
               ))}
             </div>
           </section>
+          {media.length > 0 && <section>
+            <h2 className="text-2xl font-bold">Event media</h2>
+            <p className="mt-2 text-sm text-muted-foreground">Verified posters, photographs and videos associated with this event.</p>
+            <div className="mt-5"><MediaGallery items={media} showFilters={false} /></div>
+          </section>}
           <section>
             <h2 className="text-2xl font-bold">Schedule</h2>
             <ol className="mt-4 divide-y divide-border rounded-xl border border-border bg-card">

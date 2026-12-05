@@ -16,6 +16,7 @@ import { Route as AdvertiseRouteImport } from './routes/advertise'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as EventTicketsRouteImport } from './routes/event-tickets'
+import { Route as MediaRouteImport } from './routes/media'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SubmitEventRouteImport } from './routes/submit-event'
 import { Route as VideosRouteImport } from './routes/videos'
@@ -27,8 +28,11 @@ import { Route as ArtistsIndexRouteImport } from './routes/artists/index'
 import { Route as ArtistsSlugRouteImport } from './routes/artists/$slug'
 import { Route as EventsIndexRouteImport } from './routes/events/index'
 import { Route as EventsSlugRouteImport } from './routes/events/$slug'
+import { Route as EventsArchiveRouteRouteImport } from './routes/events/archive/route'
 import { Route as LegalPageRouteImport } from './routes/legal/$page'
 import { Route as ApiPublicVideoHealthRouteImport } from './routes/api/public/video-health'
+import { Route as EventsArchiveIndexRouteImport } from './routes/events/archive/index'
+import { Route as EventsArchiveSlugRouteImport } from './routes/events/archive/$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -62,6 +66,11 @@ const ContactRoute = ContactRouteImport.update({
 const EventTicketsRoute = EventTicketsRouteImport.update({
   id: '/event-tickets',
   path: '/event-tickets',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MediaRoute = MediaRouteImport.update({
+  id: '/media',
+  path: '/media',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
@@ -119,6 +128,11 @@ const EventsSlugRoute = EventsSlugRouteImport.update({
   path: '/events/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EventsArchiveRouteRoute = EventsArchiveRouteRouteImport.update({
+  id: '/events/archive',
+  path: '/events/archive',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LegalPageRoute = LegalPageRouteImport.update({
   id: '/legal/$page',
   path: '/legal/$page',
@@ -129,6 +143,16 @@ const ApiPublicVideoHealthRoute = ApiPublicVideoHealthRouteImport.update({
   path: '/api/public/video-health',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EventsArchiveIndexRoute = EventsArchiveIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => EventsArchiveRouteRoute,
+} as any)
+const EventsArchiveSlugRoute = EventsArchiveSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => EventsArchiveRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -137,9 +161,11 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
   '/event-tickets': typeof EventTicketsRoute
+  '/media': typeof MediaRoute
   '/reset-password': typeof ResetPasswordRoute
   '/submit-event': typeof SubmitEventRoute
   '/videos': typeof VideosRoute
+  '/events/archive': typeof EventsArchiveRouteRouteWithChildren
   '/account': typeof AuthenticatedAccountRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/my-tickets': typeof AuthenticatedMyTicketsRoute
@@ -150,6 +176,8 @@ export interface FileRoutesByFullPath {
   '/artists/': typeof ArtistsIndexRoute
   '/events/': typeof EventsIndexRoute
   '/api/public/video-health': typeof ApiPublicVideoHealthRoute
+  '/events/archive/$slug': typeof EventsArchiveSlugRoute
+  '/events/archive/': typeof EventsArchiveIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -158,6 +186,7 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
   '/event-tickets': typeof EventTicketsRoute
+  '/media': typeof MediaRoute
   '/reset-password': typeof ResetPasswordRoute
   '/submit-event': typeof SubmitEventRoute
   '/videos': typeof VideosRoute
@@ -171,6 +200,8 @@ export interface FileRoutesByTo {
   '/artists': typeof ArtistsIndexRoute
   '/events': typeof EventsIndexRoute
   '/api/public/video-health': typeof ApiPublicVideoHealthRoute
+  '/events/archive/$slug': typeof EventsArchiveSlugRoute
+  '/events/archive': typeof EventsArchiveIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -181,9 +212,11 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
   '/event-tickets': typeof EventTicketsRoute
+  '/media': typeof MediaRoute
   '/reset-password': typeof ResetPasswordRoute
   '/submit-event': typeof SubmitEventRoute
   '/videos': typeof VideosRoute
+  '/events/archive': typeof EventsArchiveRouteRouteWithChildren
   '/_authenticated/account': typeof AuthenticatedAccountRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/my-tickets': typeof AuthenticatedMyTicketsRoute
@@ -194,6 +227,8 @@ export interface FileRoutesById {
   '/artists/': typeof ArtistsIndexRoute
   '/events/': typeof EventsIndexRoute
   '/api/public/video-health': typeof ApiPublicVideoHealthRoute
+  '/events/archive/$slug': typeof EventsArchiveSlugRoute
+  '/events/archive/': typeof EventsArchiveIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -204,9 +239,11 @@ export interface FileRouteTypes {
     | '/auth'
     | '/contact'
     | '/event-tickets'
+    | '/media'
     | '/reset-password'
     | '/submit-event'
     | '/videos'
+    | '/events/archive'
     | '/account'
     | '/admin'
     | '/my-tickets'
@@ -217,6 +254,8 @@ export interface FileRouteTypes {
     | '/artists/'
     | '/events/'
     | '/api/public/video-health'
+    | '/events/archive/$slug'
+    | '/events/archive/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -225,6 +264,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/contact'
     | '/event-tickets'
+    | '/media'
     | '/reset-password'
     | '/submit-event'
     | '/videos'
@@ -238,6 +278,8 @@ export interface FileRouteTypes {
     | '/artists'
     | '/events'
     | '/api/public/video-health'
+    | '/events/archive/$slug'
+    | '/events/archive'
   id:
     | '__root__'
     | '/'
@@ -247,9 +289,11 @@ export interface FileRouteTypes {
     | '/auth'
     | '/contact'
     | '/event-tickets'
+    | '/media'
     | '/reset-password'
     | '/submit-event'
     | '/videos'
+    | '/events/archive'
     | '/_authenticated/account'
     | '/_authenticated/admin'
     | '/_authenticated/my-tickets'
@@ -260,6 +304,8 @@ export interface FileRouteTypes {
     | '/artists/'
     | '/events/'
     | '/api/public/video-health'
+    | '/events/archive/$slug'
+    | '/events/archive/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -270,9 +316,11 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   ContactRoute: typeof ContactRoute
   EventTicketsRoute: typeof EventTicketsRoute
+  MediaRoute: typeof MediaRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SubmitEventRoute: typeof SubmitEventRoute
   VideosRoute: typeof VideosRoute
+  EventsArchiveRouteRoute: typeof EventsArchiveRouteRouteWithChildren
   ArtistsSlugRoute: typeof ArtistsSlugRoute
   EventsSlugRoute: typeof EventsSlugRoute
   LegalPageRoute: typeof LegalPageRoute
@@ -330,6 +378,13 @@ declare module '@tanstack/react-router' {
       path: '/event-tickets'
       fullPath: '/event-tickets'
       preLoaderRoute: typeof EventTicketsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/media': {
+      id: '/media'
+      path: '/media'
+      fullPath: '/media'
+      preLoaderRoute: typeof MediaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reset-password': {
@@ -409,6 +464,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EventsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/events/archive': {
+      id: '/events/archive'
+      path: '/events/archive'
+      fullPath: '/events/archive'
+      preLoaderRoute: typeof EventsArchiveRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/legal/$page': {
       id: '/legal/$page'
       path: '/legal/$page'
@@ -422,6 +484,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/api/public/video-health'
       preLoaderRoute: typeof ApiPublicVideoHealthRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/events/archive/': {
+      id: '/events/archive/'
+      path: '/'
+      fullPath: '/events/archive/'
+      preLoaderRoute: typeof EventsArchiveIndexRouteImport
+      parentRoute: typeof EventsArchiveRouteRoute
+    }
+    '/events/archive/$slug': {
+      id: '/events/archive/$slug'
+      path: '/$slug'
+      fullPath: '/events/archive/$slug'
+      preLoaderRoute: typeof EventsArchiveSlugRouteImport
+      parentRoute: typeof EventsArchiveRouteRoute
     }
   }
 }
@@ -443,6 +519,19 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
+interface EventsArchiveRouteRouteChildren {
+  EventsArchiveSlugRoute: typeof EventsArchiveSlugRoute
+  EventsArchiveIndexRoute: typeof EventsArchiveIndexRoute
+}
+
+const EventsArchiveRouteRouteChildren: EventsArchiveRouteRouteChildren = {
+  EventsArchiveSlugRoute: EventsArchiveSlugRoute,
+  EventsArchiveIndexRoute: EventsArchiveIndexRoute,
+}
+
+const EventsArchiveRouteRouteWithChildren =
+  EventsArchiveRouteRoute._addFileChildren(EventsArchiveRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
@@ -451,9 +540,11 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   ContactRoute: ContactRoute,
   EventTicketsRoute: EventTicketsRoute,
+  MediaRoute: MediaRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SubmitEventRoute: SubmitEventRoute,
   VideosRoute: VideosRoute,
+  EventsArchiveRouteRoute: EventsArchiveRouteRouteWithChildren,
   ArtistsSlugRoute: ArtistsSlugRoute,
   EventsSlugRoute: EventsSlugRoute,
   LegalPageRoute: LegalPageRoute,

@@ -17,6 +17,8 @@ export function Footer() {
             <li><Link to="/event-tickets">Event tickets</Link></li>
             <li><Link to="/artists">Gospel artists</Link></li>
             <li><Link to="/videos">Videos</Link></li>
+            <li><Link to="/media">Media library</Link></li>
+            <li><Link to="/events/archive">Event archives</Link></li>
             <li><Link to="/about">About Pono</Link></li>
           </ul>
         </div>

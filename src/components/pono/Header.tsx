@@ -11,6 +11,7 @@ const NAV = [
   { to: "/event-tickets", label: "Event Tickets" },
   { to: "/artists", label: "Artists" },
   { to: "/videos", label: "Videos" },
+  { to: "/media", label: "Media" },
   { to: "/submit-event", label: "Submit an Event" },
   { to: "/advertise", label: "Advertise" },
   { to: "/about", label: "About Us" },

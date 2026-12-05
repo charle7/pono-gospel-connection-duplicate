@@ -5,6 +5,7 @@ import { getArtist } from "@/lib/pono.functions";
 import { EventCard } from "@/components/pono/EventCard";
 import { VideoCard } from "@/components/pono/VideoCard";
 import { videoIdFor } from "@/lib/youtube";
+import { MediaGallery } from "@/components/pono/MediaGallery";
 
 const q = (slug: string) => queryOptions({ queryKey: ["artist", slug], queryFn: () => getArtist({ data: { slug } }) });
 
@@ -23,7 +24,7 @@ export const Route = createFileRoute("/artists/$slug")({
 
 function ArtistPage() {
   const { slug } = Route.useParams();
-  const { data: { artist: a, events, videos, related } } = useSuspenseQuery(q(slug));
+  const { data: { artist: a, events, videos, related, media } } = useSuspenseQuery(q(slug));
   const upcoming = events.filter((e) => new Date(e.ends_at) > new Date());
   const featuredVideo = videos[0];
   const featuredId = featuredVideo ? videoIdFor(featuredVideo) : null;
@@ -46,6 +47,7 @@ function ArtistPage() {
           {a.bio.split("\n\n").map((p, k) => <p key={k} className="mt-4 leading-relaxed">{p}</p>)}
           {upcoming.length > 0 && <><h2 className="mt-12 text-2xl font-bold">Upcoming appearances</h2><div className="mt-6 grid gap-6 sm:grid-cols-2">{upcoming.map((e) => <EventCard key={e.id} event={e} />)}</div></>}
           {videos.length > 0 && (<><h2 className="mt-12 text-2xl font-bold">{videos.length === 1 ? "Featured video" : "Verified videos"}</h2><div className="mt-6 grid gap-6 sm:grid-cols-2">{videos.map((v) => <VideoCard key={v.id} video={v} />)}</div></>)}
+          {media.length > 0 && <><h2 className="mt-12 text-2xl font-bold">Media archive</h2><p className="mt-2 text-sm text-muted-foreground">Verified photographs, promotional content and performance media associated with this profile.</p><div className="mt-6"><MediaGallery items={media} showFilters={false} /></div></>}
           {related.length > 0 && <><h2 className="mt-12 text-2xl font-bold">Related artists</h2><div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-4">{related.map((r) => <Link key={r.id} to="/artists/$slug" params={{ slug: r.slug }} className="rounded-xl border border-border bg-card p-3 text-center hover:border-primary"><div className="mx-auto aspect-square max-w-28 overflow-hidden rounded-full bg-secondary">{r.photo_url && <img src={r.photo_url} alt="" loading="lazy" className="size-full object-cover" />}</div><p className="mt-2 text-sm font-semibold">{r.name}</p><p className="text-xs text-muted-foreground">{r.genre}</p></Link>)}</div></>}
         </div>
         <aside className="h-fit rounded-2xl border border-border bg-card p-6">

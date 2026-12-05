@@ -7,6 +7,7 @@ import { EventCard } from "@/components/pono/EventCard";
 import { VideoCard } from "@/components/pono/VideoCard";
 import { Newsletter } from "@/components/pono/Newsletter";
 import { SectionHead } from "@/components/pono/SectionHead";
+import { MediaGallery } from "@/components/pono/MediaGallery";
 
 const homeQuery = queryOptions({ queryKey: ["home"], queryFn: () => getHome() });
 
@@ -82,6 +83,12 @@ function Index() {
         <SectionHead kicker="Watch" title="Featured Gospel Videos" link={{ to: "/videos", label: "View All Videos" }} />
         <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">{data.videos.map((v) => <VideoCard key={v.id} video={v} large />)}</div>
       </section>
+
+      {data.media.length > 0 && <section className="container-pono mt-24">
+        <SectionHead kicker="From the archive" title="Original O2 media" link={{ to: "/media", label: "Open media library" }} />
+        <p className="mt-3 max-w-2xl text-sm text-muted-foreground">Recovered promotional posters and videos, preserved as archival material rather than upcoming events.</p>
+        <div className="mt-6"><MediaGallery items={data.media} showFilters={false} /></div>
+      </section>}
 
       <section className="container-pono mt-24">
         <SectionHead kicker="Browse" title="Event categories" />

@@ -363,6 +363,375 @@ export type Database = {
           },
         ]
       }
+      media_assets: {
+        Row: {
+          alt_text: string
+          archive_event_id: string | null
+          archived_at: string | null
+          artist_id: string | null
+          category: string
+          checksum_sha256: string
+          created_at: string
+          description: string | null
+          duration_seconds: number | null
+          event_id: string | null
+          height: number | null
+          id: string
+          imported_at: string
+          is_demo: boolean
+          is_featured: boolean
+          media_type: string
+          mime_type: string
+          optimized_bytes: number | null
+          original_bytes: number
+          original_filename: string
+          publication_status: string
+          rights_status: string
+          seed_batch: string | null
+          source_origin: string
+          source_path: string
+          source_url: string | null
+          storage_bucket: string | null
+          storage_path: string | null
+          storage_url: string | null
+          tags: string[]
+          thumbnail_url: string | null
+          title: string
+          updated_at: string
+          width: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          alt_text?: string
+          archive_event_id?: string | null
+          archived_at?: string | null
+          artist_id?: string | null
+          category?: string
+          checksum_sha256: string
+          created_at?: string
+          description?: string | null
+          duration_seconds?: number | null
+          event_id?: string | null
+          height?: number | null
+          id?: string
+          imported_at?: string
+          is_demo?: boolean
+          is_featured?: boolean
+          media_type: string
+          mime_type: string
+          optimized_bytes?: number | null
+          original_bytes: number
+          original_filename: string
+          publication_status?: string
+          rights_status?: string
+          seed_batch?: string | null
+          source_origin?: string
+          source_path: string
+          source_url?: string | null
+          storage_bucket?: string | null
+          storage_path?: string | null
+          storage_url?: string | null
+          tags?: string[]
+          thumbnail_url?: string | null
+          title: string
+          updated_at?: string
+          width?: number | null
+        }
+        Update: {
+          alt_text?: string
+          archive_event_id?: string | null
+          archived_at?: string | null
+          artist_id?: string | null
+          category?: string
+          checksum_sha256?: string
+          created_at?: string
+          description?: string | null
+          duration_seconds?: number | null
+          event_id?: string | null
+          height?: number | null
+          id?: string
+          imported_at?: string
+          is_demo?: boolean
+          is_featured?: boolean
+          media_type?: string
+          mime_type?: string
+          optimized_bytes?: number | null
+          original_bytes?: number
+          original_filename?: string
+          publication_status?: string
+          rights_status?: string
+          seed_batch?: string | null
+          source_origin?: string
+          source_path?: string
+          source_url?: string | null
+          storage_bucket?: string | null
+          storage_path?: string | null
+          storage_url?: string | null
+          tags?: string[]
+          thumbnail_url?: string | null
+          title?: string
+          updated_at?: string
+          width?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "media_assets_archive_event_id_fkey"
+            columns: ["archive_event_id"]
+            isOneToOne: false
+            referencedRelation: "media_event_archives"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "media_assets_artist_id_fkey"
+            columns: ["artist_id"]
+            isOneToOne: false
+            referencedRelation: "artists"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "media_assets_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "events"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      media_collection_items: {
+        Row: {
+          collection_id: string
+          id: string
+          media_id: string
+          sort_order: number
+        }
+        ComputedFields: never
+        Insert: {
+          collection_id: string
+          id?: string
+          media_id: string
+          sort_order?: number
+        }
+        Update: {
+          collection_id?: string
+          id?: string
+          media_id?: string
+          sort_order?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "media_collection_items_collection_id_fkey"
+            columns: ["collection_id"]
+            isOneToOne: false
+            referencedRelation: "media_collections"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "media_collection_items_media_id_fkey"
+            columns: ["media_id"]
+            isOneToOne: false
+            referencedRelation: "media_assets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      media_collections: {
+        Row: {
+          archive_event_id: string | null
+          artist_id: string | null
+          collection_type: string
+          created_at: string
+          description: string | null
+          event_id: string | null
+          id: string
+          is_demo: boolean
+          is_featured: boolean
+          is_published: boolean
+          seed_batch: string | null
+          slug: string
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          archive_event_id?: string | null
+          artist_id?: string | null
+          collection_type?: string
+          created_at?: string
+          description?: string | null
+          event_id?: string | null
+          id?: string
+          is_demo?: boolean
+          is_featured?: boolean
+          is_published?: boolean
+          seed_batch?: string | null
+          slug: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          archive_event_id?: string | null
+          artist_id?: string | null
+          collection_type?: string
+          created_at?: string
+          description?: string | null
+          event_id?: string | null
+          id?: string
+          is_demo?: boolean
+          is_featured?: boolean
+          is_published?: boolean
+          seed_batch?: string | null
+          slug?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "media_collections_archive_event_id_fkey"
+            columns: ["archive_event_id"]
+            isOneToOne: false
+            referencedRelation: "media_event_archives"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "media_collections_artist_id_fkey"
+            columns: ["artist_id"]
+            isOneToOne: false
+            referencedRelation: "artists"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "media_collections_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "events"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      media_event_archives: {
+        Row: {
+          address: string | null
+          city: string | null
+          created_at: string
+          description: string | null
+          event_date: string | null
+          id: string
+          is_demo: boolean
+          is_published: boolean
+          province: string | null
+          seed_batch: string | null
+          slug: string
+          source_media_id: string | null
+          title: string
+          updated_at: string
+          venue: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          address?: string | null
+          city?: string | null
+          created_at?: string
+          description?: string | null
+          event_date?: string | null
+          id?: string
+          is_demo?: boolean
+          is_published?: boolean
+          province?: string | null
+          seed_batch?: string | null
+          slug: string
+          source_media_id?: string | null
+          title: string
+          updated_at?: string
+          venue?: string | null
+        }
+        Update: {
+          address?: string | null
+          city?: string | null
+          created_at?: string
+          description?: string | null
+          event_date?: string | null
+          id?: string
+          is_demo?: boolean
+          is_published?: boolean
+          province?: string | null
+          seed_batch?: string | null
+          slug?: string
+          source_media_id?: string | null
+          title?: string
+          updated_at?: string
+          venue?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "media_event_archives_source_media_id_fkey"
+            columns: ["source_media_id"]
+            isOneToOne: false
+            referencedRelation: "media_assets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      media_imports: {
+        Row: {
+          attempt_count: number
+          created_at: string
+          destination_url: string | null
+          details: NonNullable<Json>
+          duplicate_of: string | null
+          id: string
+          last_attempt_at: string
+          media_id: string | null
+          migration_status: string
+          processing_error: string | null
+          source_asset_key: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          attempt_count?: number
+          created_at?: string
+          destination_url?: string | null
+          details?: NonNullable<Json>
+          duplicate_of?: string | null
+          id?: string
+          last_attempt_at?: string
+          media_id?: string | null
+          migration_status: string
+          processing_error?: string | null
+          source_asset_key: string
+          updated_at?: string
+        }
+        Update: {
+          attempt_count?: number
+          created_at?: string
+          destination_url?: string | null
+          details?: NonNullable<Json>
+          duplicate_of?: string | null
+          id?: string
+          last_attempt_at?: string
+          media_id?: string | null
+          migration_status?: string
+          processing_error?: string | null
+          source_asset_key?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "media_imports_duplicate_of_fkey"
+            columns: ["duplicate_of"]
+            isOneToOne: false
+            referencedRelation: "media_assets"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "media_imports_media_id_fkey"
+            columns: ["media_id"]
+            isOneToOne: false
+            referencedRelation: "media_assets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       newsletter_subscribers: {
         Row: {
           city: string | null

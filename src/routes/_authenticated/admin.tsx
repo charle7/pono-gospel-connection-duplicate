@@ -7,6 +7,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Analytics, DemoData, DiscountCodes, Inbox, People } from "@/components/pono/admin/Panels";
 import { ContentEditor } from "@/components/pono/admin/ContentEditor";
 import { VideoManager } from "@/components/pono/admin/VideoManager";
+import { MediaManager } from "@/components/pono/admin/MediaManager";
 import { RefundQueue } from "@/components/pono/RefundQueue";
 import { CheckInScanner } from "@/components/pono/CheckInScanner";
 
@@ -51,6 +52,7 @@ function Admin() {
             { key: "banner_url", label: "Banner image URL", kind: "text" }, { key: "featured", label: "Featured", kind: "bool" }]} />
         </TabsContent>
         <TabsContent value="media" className="mt-6 grid gap-10">
+          <MediaManager />
           <ContentEditor table="artists" title="Artists" labelKey="name" fields={[
             { key: "photo_url", label: "Photo URL", kind: "text" }, { key: "photo_attribution", label: "Photo credit", kind: "text" },
             { key: "photo_license", label: "Photo license", kind: "text" }, { key: "publication_status", label: "Publication", kind: "select", options: ["published", "draft"] },
