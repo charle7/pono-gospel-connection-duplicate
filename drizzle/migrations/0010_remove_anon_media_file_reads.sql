@@ -1,0 +1,1 @@
+DROP POLICY IF EXISTS "Visitors can read published uploaded media" ON storage.objects;

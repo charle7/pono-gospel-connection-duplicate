@@ -71,6 +71,13 @@
       "when": 1796440453040,
       "tag": "0009_add_verified_historical_event_archives",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1797132259795,
+      "tag": "0010_remove_anon_media_file_reads",
+      "breakpoints": true
     }
   ]
 }
