@@ -1,8 +1,10 @@
-export type TicketType = { id: string; name: string; price_cents: number; quantity: number; sold: number; sales_end_at: string | null; sort_order: number };
+export type TicketType = { id: string; name: string; price_cents: number; quantity: number; sold: number; sales_end_at: string | null; sort_order: number; currency?: string };
 export type EventSummary = {
   id: string; slug: string; title: string; tagline: string; category: string; city: string; province: string; venue: string;
   starts_at: string; ends_at: string; poster_url: string | null; banner_url: string | null; capacity: number; status: string;
   featured: boolean; popularity: number; ticket_types: TicketType[];
+  /** "snappystub" events sell through SnappyStub; "builtin" events use the site's own checkout. */
+  ticketing_provider?: string; snappystub_url?: string | null;
 };
 export type EventDetail = EventSummary & {
   description: string; address: string; age_restriction: string; accessibility: string; refund_policy: string;
@@ -27,7 +29,8 @@ export function formatPrice(cents: number): string {
 }
 export function fromPrice(e: Pick<EventSummary, "ticket_types">): string {
   const p = minPrice(e);
-  return p === 0 ? "Free" : `From ${formatPrice(p)} CAD`;
+  const currency = e.ticket_types.find((t) => t.price_cents === p)?.currency ?? "CAD";
+  return p === 0 ? "Free" : `From ${formatPrice(p)} ${currency}`;
 }
 
 export type Availability = "On Sale" | "Coming Soon" | "Selling Fast" | "Almost Sold Out" | "Sold Out" | "Free Registration" | "Waitlist Available" | "Registration Closed" | "Cancelled" | "Completed";

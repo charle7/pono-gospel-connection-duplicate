@@ -243,9 +243,13 @@ export type Database = {
           schedule: NonNullable<Json>
           seed_batch: string | null
           slug: string
+          snappystub_slug: string | null
+          snappystub_synced_at: string | null
+          snappystub_url: string | null
           starts_at: string
           status: string
           tagline: string
+          ticketing_provider: string
           title: string
           venue: string
           video_url: string | null
@@ -274,9 +278,13 @@ export type Database = {
           schedule?: NonNullable<Json>
           seed_batch?: string | null
           slug: string
+          snappystub_slug?: string | null
+          snappystub_synced_at?: string | null
+          snappystub_url?: string | null
           starts_at: string
           status?: string
           tagline?: string
+          ticketing_provider?: string
           title: string
           venue: string
           video_url?: string | null
@@ -304,9 +312,13 @@ export type Database = {
           schedule?: NonNullable<Json>
           seed_batch?: string | null
           slug?: string
+          snappystub_slug?: string | null
+          snappystub_synced_at?: string | null
+          snappystub_url?: string | null
           starts_at?: string
           status?: string
           tagline?: string
+          ticketing_provider?: string
           title?: string
           venue?: string
           video_url?: string | null
@@ -928,6 +940,122 @@ export type Database = {
         }
         Relationships: []
       }
+      snappystub_orders: {
+        Row: {
+          created_at: string
+          currency: string
+          event_id: string | null
+          event_slug: string
+          fees_minor: number
+          order_id: string
+          paid_at: string | null
+          refunded_at: string | null
+          status: string
+          subtotal_minor: number
+          tickets: number
+          total_minor: number
+          updated_at: string
+          widget_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          currency?: string
+          event_id?: string | null
+          event_slug: string
+          fees_minor?: number
+          order_id: string
+          paid_at?: string | null
+          refunded_at?: string | null
+          status: string
+          subtotal_minor?: number
+          tickets?: number
+          total_minor?: number
+          updated_at?: string
+          widget_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          currency?: string
+          event_id?: string | null
+          event_slug?: string
+          fees_minor?: number
+          order_id?: string
+          paid_at?: string | null
+          refunded_at?: string | null
+          status?: string
+          subtotal_minor?: number
+          tickets?: number
+          total_minor?: number
+          updated_at?: string
+          widget_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "snappystub_orders_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "events"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      snappystub_settings: {
+        Row: {
+          app_origin: string
+          grid_widget_id: string | null
+          id: boolean
+          last_sync_count: number | null
+          last_sync_error: string | null
+          last_synced_at: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          app_origin?: string
+          grid_widget_id?: string | null
+          id?: boolean
+          last_sync_count?: number | null
+          last_sync_error?: string | null
+          last_synced_at?: string | null
+          updated_at?: string
+        }
+        Update: {
+          app_origin?: string
+          grid_widget_id?: string | null
+          id?: boolean
+          last_sync_count?: number | null
+          last_sync_error?: string | null
+          last_synced_at?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      snappystub_webhook_events: {
+        Row: {
+          delivery_id: string
+          event_key: string
+          event_type: string
+          outcome: string
+          received_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          delivery_id: string
+          event_key: string
+          event_type: string
+          outcome: string
+          received_at?: string
+        }
+        Update: {
+          delivery_id?: string
+          event_key?: string
+          event_type?: string
+          outcome?: string
+          received_at?: string
+        }
+        Relationships: []
+      }
       sponsors: {
         Row: {
           active: boolean
@@ -970,6 +1098,7 @@ export type Database = {
       }
       ticket_types: {
         Row: {
+          currency: string
           description: string
           event_id: string
           id: string
@@ -979,11 +1108,13 @@ export type Database = {
           quantity: number
           sales_end_at: string | null
           seed_batch: string | null
+          snappystub_ticket_type_id: string | null
           sold: number
           sort_order: number
         }
         ComputedFields: never
         Insert: {
+          currency?: string
           description?: string
           event_id: string
           id?: string
@@ -993,10 +1124,12 @@ export type Database = {
           quantity: number
           sales_end_at?: string | null
           seed_batch?: string | null
+          snappystub_ticket_type_id?: string | null
           sold?: number
           sort_order?: number
         }
         Update: {
+          currency?: string
           description?: string
           event_id?: string
           id?: string
@@ -1006,6 +1139,7 @@ export type Database = {
           quantity?: number
           sales_end_at?: string | null
           seed_batch?: string | null
+          snappystub_ticket_type_id?: string | null
           sold?: number
           sort_order?: number
         }
@@ -1321,6 +1455,14 @@ export type Database = {
       resolve_refund: {
         Args: { p_approve: boolean; p_order: string }
         Returns: undefined
+      }
+      snappystub_record_webhook: {
+        Args: { p_delivery: string; p_payload: Json }
+        Returns: string
+      }
+      snappystub_sync_events: {
+        Args: { p_events: Json; p_origin: string }
+        Returns: number
       }
     }
     Enums: {

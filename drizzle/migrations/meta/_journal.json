@@ -78,6 +78,13 @@
       "when": 1797132259795,
       "tag": "0010_remove_anon_media_file_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1797694856993,
+      "tag": "0011_connect_snappystub_ticketing",
+      "breakpoints": true
     }
   ]
 }

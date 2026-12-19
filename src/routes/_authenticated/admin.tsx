@@ -8,6 +8,7 @@ import { Analytics, DemoData, DiscountCodes, Inbox, People } from "@/components/
 import { ContentEditor } from "@/components/pono/admin/ContentEditor";
 import { VideoManager } from "@/components/pono/admin/VideoManager";
 import { MediaManager } from "@/components/pono/admin/MediaManager";
+import { SnappyStubPanel } from "@/components/pono/admin/SnappyStubPanel";
 import { RefundQueue } from "@/components/pono/RefundQueue";
 import { CheckInScanner } from "@/components/pono/CheckInScanner";
 
@@ -43,7 +44,7 @@ function Admin() {
       <h1 className="text-4xl font-bold">Super admin</h1>
       <Tabs defaultValue="overview" className="mt-6">
         <TabsList className="flex h-auto flex-wrap justify-start">
-          {[["overview", "Overview"], ["events", "Events"], ["media", "Media library"], ["banners", "Banners & sponsors"], ["codes", "Discount codes"], ["orders", "Refunds & check-in"], ["inbox", "Inbox"], ["people", "People"], ["demo", "Demo data"]].map(([v, l]) => <TabsTrigger key={v} value={v!}>{l}</TabsTrigger>)}
+          {[["overview", "Overview"], ["events", "Events"], ["media", "Media library"], ["banners", "Banners & sponsors"], ["codes", "Discount codes"], ["orders", "Refunds & check-in"], ["snappystub", "SnappyStub"], ["inbox", "Inbox"], ["people", "People"], ["demo", "Demo data"]].map(([v, l]) => <TabsTrigger key={v} value={v!}>{l}</TabsTrigger>)}
         </TabsList>
         <TabsContent value="overview" className="mt-6"><Analytics /></TabsContent>
         <TabsContent value="events" className="mt-6">
@@ -67,6 +68,7 @@ function Admin() {
         </TabsContent>
         <TabsContent value="codes" className="mt-6"><DiscountCodes /></TabsContent>
         <TabsContent value="orders" className="mt-6 grid gap-8 lg:grid-cols-2"><RefundQueue /><CheckInScanner /></TabsContent>
+        <TabsContent value="snappystub" className="mt-6"><SnappyStubPanel /></TabsContent>
         <TabsContent value="inbox" className="mt-6"><Inbox /></TabsContent>
         <TabsContent value="people" className="mt-6"><People /></TabsContent>
         <TabsContent value="demo" className="mt-6"><DemoData /></TabsContent>

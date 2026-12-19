@@ -23,4 +23,4 @@ export function publicDb() {
 }
 
 export const EVENT_COLS =
-  "id,slug,title,tagline,category,city,province,venue,starts_at,ends_at,poster_url,banner_url,capacity,status,featured,popularity,ticket_types(id,name,price_cents,quantity,sold,sales_end_at,sort_order)";
+  "id,slug,title,tagline,category,city,province,venue,starts_at,ends_at,poster_url,banner_url,capacity,status,featured,popularity,ticketing_provider,snappystub_url,ticket_types(id,name,price_cents,currency,quantity,sold,sales_end_at,sort_order)";

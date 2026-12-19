@@ -30,9 +30,11 @@ import { Route as EventsIndexRouteImport } from './routes/events/index'
 import { Route as EventsSlugRouteImport } from './routes/events/$slug'
 import { Route as EventsArchiveRouteRouteImport } from './routes/events/archive/route'
 import { Route as LegalPageRouteImport } from './routes/legal/$page'
+import { Route as ApiPublicSnappystubSyncRouteImport } from './routes/api/public/snappystub-sync'
 import { Route as ApiPublicVideoHealthRouteImport } from './routes/api/public/video-health'
 import { Route as EventsArchiveIndexRouteImport } from './routes/events/archive/index'
 import { Route as EventsArchiveSlugRouteImport } from './routes/events/archive/$slug'
+import { Route as ApiPublicWebhooksSnappystubRouteImport } from './routes/api/public/webhooks/snappystub'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -138,6 +140,11 @@ const LegalPageRoute = LegalPageRouteImport.update({
   path: '/legal/$page',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicSnappystubSyncRoute = ApiPublicSnappystubSyncRouteImport.update({
+  id: '/api/public/snappystub-sync',
+  path: '/api/public/snappystub-sync',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicVideoHealthRoute = ApiPublicVideoHealthRouteImport.update({
   id: '/api/public/video-health',
   path: '/api/public/video-health',
@@ -153,6 +160,12 @@ const EventsArchiveSlugRoute = EventsArchiveSlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => EventsArchiveRouteRoute,
 } as any)
+const ApiPublicWebhooksSnappystubRoute =
+  ApiPublicWebhooksSnappystubRouteImport.update({
+    id: '/api/public/webhooks/snappystub',
+    path: '/api/public/webhooks/snappystub',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -175,9 +188,11 @@ export interface FileRoutesByFullPath {
   '/legal/$page': typeof LegalPageRoute
   '/artists/': typeof ArtistsIndexRoute
   '/events/': typeof EventsIndexRoute
+  '/api/public/snappystub-sync': typeof ApiPublicSnappystubSyncRoute
   '/api/public/video-health': typeof ApiPublicVideoHealthRoute
   '/events/archive/$slug': typeof EventsArchiveSlugRoute
   '/events/archive/': typeof EventsArchiveIndexRoute
+  '/api/public/webhooks/snappystub': typeof ApiPublicWebhooksSnappystubRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -199,9 +214,11 @@ export interface FileRoutesByTo {
   '/legal/$page': typeof LegalPageRoute
   '/artists': typeof ArtistsIndexRoute
   '/events': typeof EventsIndexRoute
+  '/api/public/snappystub-sync': typeof ApiPublicSnappystubSyncRoute
   '/api/public/video-health': typeof ApiPublicVideoHealthRoute
   '/events/archive/$slug': typeof EventsArchiveSlugRoute
   '/events/archive': typeof EventsArchiveIndexRoute
+  '/api/public/webhooks/snappystub': typeof ApiPublicWebhooksSnappystubRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -226,9 +243,11 @@ export interface FileRoutesById {
   '/legal/$page': typeof LegalPageRoute
   '/artists/': typeof ArtistsIndexRoute
   '/events/': typeof EventsIndexRoute
+  '/api/public/snappystub-sync': typeof ApiPublicSnappystubSyncRoute
   '/api/public/video-health': typeof ApiPublicVideoHealthRoute
   '/events/archive/$slug': typeof EventsArchiveSlugRoute
   '/events/archive/': typeof EventsArchiveIndexRoute
+  '/api/public/webhooks/snappystub': typeof ApiPublicWebhooksSnappystubRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -253,9 +272,11 @@ export interface FileRouteTypes {
     | '/legal/$page'
     | '/artists/'
     | '/events/'
+    | '/api/public/snappystub-sync'
     | '/api/public/video-health'
     | '/events/archive/$slug'
     | '/events/archive/'
+    | '/api/public/webhooks/snappystub'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -277,9 +298,11 @@ export interface FileRouteTypes {
     | '/legal/$page'
     | '/artists'
     | '/events'
+    | '/api/public/snappystub-sync'
     | '/api/public/video-health'
     | '/events/archive/$slug'
     | '/events/archive'
+    | '/api/public/webhooks/snappystub'
   id:
     | '__root__'
     | '/'
@@ -303,9 +326,11 @@ export interface FileRouteTypes {
     | '/legal/$page'
     | '/artists/'
     | '/events/'
+    | '/api/public/snappystub-sync'
     | '/api/public/video-health'
     | '/events/archive/$slug'
     | '/events/archive/'
+    | '/api/public/webhooks/snappystub'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -326,7 +351,9 @@ export interface RootRouteChildren {
   LegalPageRoute: typeof LegalPageRoute
   ArtistsIndexRoute: typeof ArtistsIndexRoute
   EventsIndexRoute: typeof EventsIndexRoute
+  ApiPublicSnappystubSyncRoute: typeof ApiPublicSnappystubSyncRoute
   ApiPublicVideoHealthRoute: typeof ApiPublicVideoHealthRoute
+  ApiPublicWebhooksSnappystubRoute: typeof ApiPublicWebhooksSnappystubRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -478,6 +505,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LegalPageRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/snappystub-sync': {
+      id: '/api/public/snappystub-sync'
+      path: '/api/public/snappystub-sync'
+      fullPath: '/api/public/snappystub-sync'
+      preLoaderRoute: typeof ApiPublicSnappystubSyncRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/video-health': {
       id: '/api/public/video-health'
       path: '/api/public/video-health'
@@ -498,6 +532,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/events/archive/$slug'
       preLoaderRoute: typeof EventsArchiveSlugRouteImport
       parentRoute: typeof EventsArchiveRouteRoute
+    }
+    '/api/public/webhooks/snappystub': {
+      id: '/api/public/webhooks/snappystub'
+      path: '/api/public/webhooks/snappystub'
+      fullPath: '/api/public/webhooks/snappystub'
+      preLoaderRoute: typeof ApiPublicWebhooksSnappystubRouteImport
+      parentRoute: typeof rootRouteImport
     }
   }
 }
@@ -550,7 +591,9 @@ const rootRouteChildren: RootRouteChildren = {
   LegalPageRoute: LegalPageRoute,
   ArtistsIndexRoute: ArtistsIndexRoute,
   EventsIndexRoute: EventsIndexRoute,
+  ApiPublicSnappystubSyncRoute: ApiPublicSnappystubSyncRoute,
   ApiPublicVideoHealthRoute: ApiPublicVideoHealthRoute,
+  ApiPublicWebhooksSnappystubRoute: ApiPublicWebhooksSnappystubRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
