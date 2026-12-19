@@ -7,8 +7,8 @@ const q = queryOptions({ queryKey: ["artists"], queryFn: () => listArtists() });
 
 export const Route = createFileRoute("/artists/")({
   head: () => ({ meta: [
-    { title: "Gospel Artists Directory — Pono" }, { name: "description", content: "Explore 20 gospel and contemporary Christian artists, biographies and music videos on Pono." },
-    { property: "og:title", content: "Gospel Artists — Pono" }, { property: "og:description", content: "Gospel singers and contemporary Christian artists, biographies and videos." },
+    { title: "Gospel Artists Directory — O2 Entertainment" }, { name: "description", content: "Explore 20 gospel and contemporary Christian artists, biographies and music videos on O2 Entertainment." },
+    { property: "og:title", content: "Gospel Artists — O2 Entertainment" }, { property: "og:description", content: "Gospel singers and contemporary Christian artists, biographies and videos." },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
   ] }),
   loader: ({ context }) => context.queryClient.ensureQueryData(q),

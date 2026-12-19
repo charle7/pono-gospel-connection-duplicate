@@ -44,7 +44,7 @@ export function Header() {
         </div>
       </div>
       <div className="container-pono flex h-16 items-center gap-4">
-        <Link to="/" aria-label="Pono home"><Logo /></Link>
+        <Link to="/" aria-label="O2 Entertainment home"><Logo /></Link>
         <nav className="ml-4 hidden items-center gap-1 xl:flex">
           {NAV.slice(1).map((n) => (
             <Link key={n.to} to={n.to} className="rounded-md px-2.5 py-2 text-sm opacity-80 hover:opacity-100" activeProps={{ className: "text-gold opacity-100" }}>{n.label}</Link>

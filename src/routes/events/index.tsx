@@ -10,9 +10,9 @@ export const eventsQuery = queryOptions({ queryKey: ["events"], queryFn: () => l
 export const Route = createFileRoute("/events/")({
   validateSearch: zodValidator(eventSearchSchema),
   head: () => ({ meta: [
-    { title: "Gospel Events in Canada — Pono" },
+    { title: "Gospel Events in Canada — O2 Entertainment" },
     { name: "description", content: "Search gospel concerts, worship nights, festivals and conferences by city, date, category and price." },
-    { property: "og:title", content: "Gospel Events in Canada — Pono" },
+    { property: "og:title", content: "Gospel Events in Canada — O2 Entertainment" },
     { property: "og:description", content: "Search gospel concerts, worship nights and festivals across Canada." },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
   ] }),

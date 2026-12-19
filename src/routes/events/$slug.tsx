@@ -19,11 +19,11 @@ export const Route = createFileRoute("/events/$slug")({
   loader: ({ context, params }) => context.queryClient.ensureQueryData(eventQuery(params.slug)),
   head: ({ loaderData }) => {
     const e = loaderData?.event;
-    if (!e) return { meta: [{ title: "Event — Pono" }, { name: "robots", content: "noindex" }] };
+    if (!e) return { meta: [{ title: "Event — O2 Entertainment" }, { name: "robots", content: "noindex" }] };
     const d = `${e.tagline}. ${formatDate(e.starts_at)} at ${e.venue}, ${e.city}. ${fromPrice(e)}.`;
     return { meta: [
-      { title: `${e.title} — ${e.city} | Pono` }, { name: "description", content: d },
-      { property: "og:title", content: `${e.title} — Pono` }, { property: "og:description", content: d },
+      { title: `${e.title} — ${e.city} | O2 Entertainment` }, { name: "description", content: d },
+      { property: "og:title", content: `${e.title} — O2 Entertainment` }, { property: "og:description", content: d },
       { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
     ] };
   },

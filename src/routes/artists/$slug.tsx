@@ -13,9 +13,9 @@ export const Route = createFileRoute("/artists/$slug")({
   loader: ({ context, params }) => context.queryClient.ensureQueryData(q(params.slug)),
   head: ({ loaderData }) => {
     const a = loaderData?.artist;
-    if (!a) return { meta: [{ title: "Artist — Pono" }, { name: "robots", content: "noindex" }] };
-    const d = `${a.name} — ${a.genre}. Biography, music videos and related artists on Pono.`;
-    return { meta: [{ title: `${a.name} — ${a.genre} | Pono` }, { name: "description", content: d }, { property: "og:title", content: `${a.name} — Pono` }, { property: "og:description", content: d }, { property: "og:type", content: "profile" }, { name: "twitter:card", content: "summary_large_image" }] };
+    if (!a) return { meta: [{ title: "Artist — O2 Entertainment" }, { name: "robots", content: "noindex" }] };
+    const d = `${a.name} — ${a.genre}. Biography, music videos and related artists on O2 Entertainment.`;
+    return { meta: [{ title: `${a.name} — ${a.genre} | O2 Entertainment` }, { name: "description", content: d }, { property: "og:title", content: `${a.name} — O2 Entertainment` }, { property: "og:description", content: d }, { property: "og:type", content: "profile" }, { name: "twitter:card", content: "summary_large_image" }] };
   },
   errorComponent: () => <div className="container-pono py-24 text-center">This artist didn't load. Please try again.</div>,
   notFoundComponent: () => <div className="container-pono py-24 text-center"><h1 className="text-3xl font-bold">Artist not found</h1><Link to="/artists" className="mt-4 inline-block text-primary">Browse artists</Link></div>,
@@ -52,7 +52,7 @@ function ArtistPage() {
         </div>
         <aside className="h-fit rounded-2xl border border-border bg-card p-6">
           <h2 className="font-bold">Listen & discover</h2>
-          <p className="mt-2 text-sm text-muted-foreground">Music videos play on YouTube. This directory profile does not imply the artist’s endorsement of Pono.</p>
+          <p className="mt-2 text-sm text-muted-foreground">Music videos play on YouTube. This directory profile does not imply the artist’s endorsement of O2 Entertainment.</p>
           {featuredId && <a href={`https://www.youtube.com/watch?v=${featuredId}`} target="_blank" rel="noreferrer" className="mt-4 flex items-center justify-center gap-2 rounded-full bg-primary py-2.5 text-center font-semibold text-primary-foreground">Watch on YouTube<ExternalLink className="size-4" /></a>}
           {a.booking_available && <Link to="/contact" search={{ subject: `Booking inquiry: ${a.name}` }} className="mt-4 block rounded-full border border-border py-2.5 text-center font-semibold">Send booking inquiry</Link>}
           <div className="mt-6 border-t border-border pt-4 text-xs text-muted-foreground">

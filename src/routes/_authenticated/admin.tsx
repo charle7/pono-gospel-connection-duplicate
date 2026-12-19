@@ -12,7 +12,7 @@ import { RefundQueue } from "@/components/pono/RefundQueue";
 import { CheckInScanner } from "@/components/pono/CheckInScanner";
 
 export const Route = createFileRoute("/_authenticated/admin")({
-  head: () => ({ meta: [{ title: "Super admin — Pono" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: "Super admin — O2 Entertainment" }, { name: "robots", content: "noindex" }] }),
   component: Admin,
 });
 

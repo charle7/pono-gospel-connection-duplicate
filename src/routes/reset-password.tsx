@@ -5,7 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Field, inputCls } from "@/components/pono/Field";
 
 export const Route = createFileRoute("/reset-password")({
-  head: () => ({ meta: [{ title: "Set a new password — Pono" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: "Set a new password — O2 Entertainment" }, { name: "robots", content: "noindex" }] }),
   component: Reset,
 });
 

@@ -7,7 +7,7 @@ import { Field, inputCls } from "@/components/pono/Field";
 import { CITIES } from "@/lib/pono";
 
 export const Route = createFileRoute("/_authenticated/account")({
-  head: () => ({ meta: [{ title: "My account — Pono" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: "My account — O2 Entertainment" }, { name: "robots", content: "noindex" }] }),
   component: Account,
 });
 

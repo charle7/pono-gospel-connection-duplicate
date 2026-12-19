@@ -10,7 +10,7 @@ import { RefundQueue } from "@/components/pono/RefundQueue";
 import { inputCls } from "@/components/pono/Field";
 
 export const Route = createFileRoute("/_authenticated/organizer")({
-  head: () => ({ meta: [{ title: "Organizer dashboard — Pono" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: "Organizer dashboard — O2 Entertainment" }, { name: "robots", content: "noindex" }] }),
   component: Organizer,
 });
 
@@ -52,7 +52,7 @@ function Organizer() {
     onError: (e) => toast.error(e.message),
   });
 
-  if (!isOrganizer) return <div className="container-pono py-24 text-center"><h1 className="text-3xl font-bold">Organizer access needed</h1><p className="mt-2 text-muted-foreground">Ask a Pono admin to link your account to your organization.</p><Link to="/submit-event" className="mt-4 inline-block font-semibold text-primary">Submit an event instead</Link></div>;
+  if (!isOrganizer) return <div className="container-pono py-24 text-center"><h1 className="text-3xl font-bold">Organizer access needed</h1><p className="mt-2 text-muted-foreground">Ask a O2 Entertainment admin to link your account to your organization.</p><Link to="/submit-event" className="mt-4 inline-block font-semibold text-primary">Submit an event instead</Link></div>;
 
   const sold = ev?.ticket_types.reduce((s, t) => s + t.sold, 0) ?? 0;
   const cap = ev?.ticket_types.reduce((s, t) => s + t.quantity, 0) ?? 0;

@@ -17,15 +17,15 @@ export const Route = createFileRoute("/media")({
       "@type": "ImageObject", name: item.title, description: item.description ?? undefined, contentUrl: item.storage_url,
       width: item.width ?? undefined, height: item.height ?? undefined,
     });
-    const description = "Explore original O2 Entertainment promotional videos, concert posters and archival brand artwork in the Pono media library.";
+    const description = "Explore original O2 Entertainment promotional videos, concert posters and archival brand artwork in the media library.";
     return {
       meta: [
-        { title: "Media Library & O2 Archive — Pono" }, { name: "description", content: description },
-        { property: "og:title", content: "Pono Media Library & O2 Archive" }, { property: "og:description", content: description },
+        { title: "Media Library & Archive — O2 Entertainment" }, { name: "description", content: description },
+        { property: "og:title", content: "O2 Entertainment Media Library & Archive" }, { property: "og:description", content: description },
         { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
       ],
       links: [{ rel: "canonical", href: publicSiteUrl("/media") }],
-      scripts: [{ type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "CollectionPage", name: "Pono Media Library", description, hasPart: graph }) }],
+      scripts: [{ type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "CollectionPage", name: "O2 Entertainment Media Library", description, hasPart: graph }) }],
     };
   },
   component: MediaPage,
@@ -39,7 +39,7 @@ function MediaPage() {
     <>
       <section className="bg-ink py-16 text-ink-foreground">
         <div className="container-pono">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-gold">Pono · O2 Entertainment legacy collection</p>
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-gold">O2 Entertainment · legacy collection</p>
           <h1 className="mt-3 max-w-3xl text-4xl font-extrabold sm:text-5xl">Original media, preserved in one place.</h1>
           <p className="mt-4 max-w-2xl text-lg opacity-80">Watch recovered promotional videos and explore original posters and brand artwork. Archival material is clearly separated from upcoming events and demonstration content.</p>
           <div className="mt-8 flex flex-wrap gap-6 text-sm"><span><b className="text-2xl text-gold">{photos}</b> images</span><span><b className="text-2xl text-gold">{videos}</b> videos</span><span><b className="text-2xl text-gold">{data.collections.length}</b> collections</span></div>

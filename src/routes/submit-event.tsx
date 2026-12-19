@@ -7,8 +7,8 @@ import { Field, inputCls } from "@/components/pono/Field";
 
 export const Route = createFileRoute("/submit-event")({
   head: () => ({ meta: [
-    { title: "Submit an Event — Pono" }, { name: "description", content: "Churches, artists and promoters: submit your gospel event to be listed on Pono." },
-    { property: "og:title", content: "Submit an Event — Pono" }, { property: "og:description", content: "List your gospel event on Pono." },
+    { title: "Submit an Event — O2 Entertainment" }, { name: "description", content: "Churches, artists and promoters: submit your gospel event to be listed on O2 Entertainment." },
+    { property: "og:title", content: "Submit an Event — O2 Entertainment" }, { property: "og:description", content: "List your gospel event on O2 Entertainment." },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
   ] }),
   component: Submit,
@@ -37,7 +37,7 @@ function Submit() {
   return (
     <div className="container-pono max-w-3xl py-12">
       <h1 className="text-4xl font-extrabold">Submit an event</h1>
-      <p className="mt-2 text-muted-foreground">Tell us about your gospel event. Submissions are reviewed before they appear on Pono.</p>
+      <p className="mt-2 text-muted-foreground">Tell us about your gospel event. Submissions are reviewed before they appear on O2 Entertainment.</p>
       <form onSubmit={submit} className="mt-8 grid gap-4 sm:grid-cols-2">
         {TEXT.map(([n, l, t]) => <Field key={n} label={l}><input name={n} type={t ?? "text"} required={!l.includes("optional")} className={inputCls} /></Field>)}
         <Field label="Category"><select name="category" className={inputCls}>{CATEGORIES.map((c) => <option key={c}>{c}</option>)}</select></Field>

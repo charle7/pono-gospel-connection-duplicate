@@ -15,7 +15,7 @@ export function VideoCard({ video, large = false }: { video: Video; large?: bool
   const watchUrl = id ? `https://www.youtube.com/watch?v=${id}` : video.video_url;
   const share = async () => {
     if (!watchUrl) return;
-    const data = { title: `${artist ? `${artist} — ` : ""}${video.title}`, text: `Watch ${video.title}${artist ? ` by ${artist}` : ""} on Pono`, url: watchUrl };
+    const data = { title: `${artist ? `${artist} — ` : ""}${video.title}`, text: `Watch ${video.title}${artist ? ` by ${artist}` : ""} on O2 Entertainment`, url: watchUrl };
     try {
       if (navigator.share) await navigator.share(data);
       else { await navigator.clipboard.writeText(watchUrl); toast.success("Video link copied"); }

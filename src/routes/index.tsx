@@ -14,9 +14,9 @@ const homeQuery = queryOptions({ queryKey: ["home"], queryFn: () => getHome() })
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Pono — Gospel Events, Artists & Tickets in Canada" },
-      { name: "description", content: "Discover gospel concerts, worship nights and Christian festivals across Canada. Buy tickets, follow artists and watch performances on Pono." },
-      { property: "og:title", content: "Pono — Discover. Worship. Connect." },
+      { title: "O2 Entertainment — Gospel Events, Artists & Tickets in Canada" },
+      { name: "description", content: "Discover gospel concerts, worship nights and Christian festivals across Canada. Buy tickets, follow artists and watch performances on O2 Entertainment." },
+      { property: "og:title", content: "O2 Entertainment — Stage & Story." },
       { property: "og:description", content: "Gospel concerts, worship nights and Christian events across Canada." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -100,7 +100,7 @@ function Index() {
       </section>
 
       <section className="container-pono mt-24">
-        <SectionHead kicker="Sponsored" title="Partners & sponsors" link={{ to: "/advertise", label: "Advertise with Pono" }} />
+        <SectionHead kicker="Sponsored" title="Partners & sponsors" link={{ to: "/advertise", label: "Advertise with O2 Entertainment" }} />
         <div className="mt-8 grid gap-4 md:grid-cols-2">
           {data.sponsors.filter((s) => s.tier === "premier").slice(0, 2).map((s, k) => (
             <div key={s.id} className={`flex min-h-40 flex-col justify-between rounded-2xl p-6 ${k ? "bg-primary text-primary-foreground" : "bg-gold text-accent-foreground"}`}>
@@ -122,7 +122,7 @@ function Index() {
         <div className="grid items-center gap-8 overflow-hidden rounded-3xl bg-ink p-10 text-ink-foreground md:grid-cols-[minmax(0,1fr)_auto]">
           <div>
             <p className="text-sm font-semibold uppercase tracking-widest text-gold">For organizers</p>
-            <h2 className="mt-2 text-3xl font-bold sm:text-4xl">Churches, artists, ministries and promoters: list your event on Pono.</h2>
+            <h2 className="mt-2 text-3xl font-bold sm:text-4xl">Churches, artists, ministries and promoters: list your event on O2 Entertainment.</h2>
             <p className="mt-3 max-w-2xl opacity-80">Reach gospel audiences in nine Canadian cities, sell tickets and fill every seat.</p>
           </div>
           <Link to="/submit-event" className="rounded-full bg-gold px-6 py-3 text-center font-semibold text-accent-foreground">Submit Your Event</Link>

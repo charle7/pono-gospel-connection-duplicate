@@ -7,7 +7,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { Field, inputCls } from "@/components/pono/Field";
 
 export const Route = createFileRoute("/auth")({
-  head: () => ({ meta: [{ title: "Sign in — Pono" }, { name: "description", content: "Sign in or create your Pono account to buy tickets and see My Tickets." }] }),
+  head: () => ({ meta: [{ title: "Sign in — O2 Entertainment" }, { name: "description", content: "Sign in or create your O2 Entertainment account to buy tickets and see My Tickets." }] }),
   component: AuthPage,
 });
 

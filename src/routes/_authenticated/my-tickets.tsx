@@ -7,7 +7,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { formatDate, formatPrice, formatTime } from "@/lib/pono";
 
 export const Route = createFileRoute("/_authenticated/my-tickets")({
-  head: () => ({ meta: [{ title: "My Tickets — Pono" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: "My Tickets — O2 Entertainment" }, { name: "robots", content: "noindex" }] }),
   component: MyTickets,
 });
 

@@ -5,13 +5,13 @@ const PKGS = [["Homepage banner", "Premium placement in the home page sponsor sh
 
 export const Route = createFileRoute("/advertise")({
   head: () => ({ meta: [
-    { title: "Advertise with Pono" }, { name: "description", content: "Reach gospel and Christian audiences across Canada with Pono sponsorships and ads." },
-    { property: "og:title", content: "Advertise with Pono" }, { property: "og:description", content: "Sponsorships and ads for gospel audiences across Canada." },
+    { title: "Advertise with O2 Entertainment" }, { name: "description", content: "Reach gospel and Christian audiences across Canada with O2 Entertainment sponsorships and ads." },
+    { property: "og:title", content: "Advertise with O2 Entertainment" }, { property: "og:description", content: "Sponsorships and ads for gospel audiences across Canada." },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
   ] }),
   component: () => (
     <div className="container-pono py-12">
-      <h1 className="text-4xl font-extrabold">Advertise with Pono</h1>
+      <h1 className="text-4xl font-extrabold">Advertise with O2 Entertainment</h1>
       <p className="mt-3 max-w-2xl text-muted-foreground">Put your ministry, business or brand in front of gospel music fans in nine Canadian cities. Sample packages below; prices are illustrative.</p>
       <div className="mt-10 grid gap-6 md:grid-cols-3">
         {PKGS.map(([t, d, p]) => <div key={t} className="rounded-2xl border border-border bg-card p-6"><h2 className="text-xl font-bold">{t}</h2><p className="mt-2 text-sm text-muted-foreground">{d}</p><p className="mt-4 font-semibold text-primary">{p}</p></div>)}

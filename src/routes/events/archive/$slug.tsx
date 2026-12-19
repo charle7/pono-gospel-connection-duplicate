@@ -16,12 +16,12 @@ export const Route = createFileRoute("/events/archive/$slug")({
   loader: ({ context, params }) => context.queryClient.ensureQueryData(archiveQuery(params.slug)),
   head: ({ loaderData }) => {
     const archive = loaderData?.archive;
-    if (!archive) return { meta: [{ title: "Event archive — Pono" }, { name: "robots", content: "noindex" }] };
+    if (!archive) return { meta: [{ title: "Event archive — O2 Entertainment" }, { name: "robots", content: "noindex" }] };
     const description = `${archive.title} historical media archive${archive.event_date ? ` — ${formatArchiveDate(archive.event_date)}` : ""}. Original recovered promotional media; no ticket sales.`;
     return {
       meta: [
-        { title: `${archive.title} Archive — Pono` }, { name: "description", content: description },
-        { property: "og:title", content: `${archive.title} Historical Archive — Pono` }, { property: "og:description", content: description },
+        { title: `${archive.title} Archive — O2 Entertainment` }, { name: "description", content: description },
+        { property: "og:title", content: `${archive.title} Historical Archive — O2 Entertainment` }, { property: "og:description", content: description },
         { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
       ],
       links: [{ rel: "canonical", href: publicSiteUrl(`/events/archive/${archive.slug}`) }],

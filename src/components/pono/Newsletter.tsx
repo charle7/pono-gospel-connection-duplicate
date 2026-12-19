@@ -24,7 +24,7 @@ export function Newsletter() {
         <h2 className="text-3xl font-bold">Never miss a night of praise</h2>
         <p className="mt-2 text-muted-foreground">Get new events, presales and artist news in your city.</p>
         {done ? (
-          <p role="status" className="mt-6 rounded-xl bg-card p-4 font-medium">You're subscribed. Thanks for joining the Pono community!</p>
+          <p role="status" className="mt-6 rounded-xl bg-card p-4 font-medium">You're subscribed. Thanks for joining the O2 Entertainment community!</p>
         ) : (
           <form onSubmit={submit} className="mt-6 grid gap-4">
             <div className="grid gap-3 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_auto]">
@@ -38,7 +38,7 @@ export function Newsletter() {
               <legend className="mb-2 text-sm font-medium">Interests (optional)</legend>
               {CATEGORIES.slice(0, 6).map((c) => <label key={c} className="flex items-center gap-1.5"><input type="checkbox" name="interests" value={c} />{c}</label>)}
             </fieldset>
-            <label className="flex items-start gap-2 text-sm text-muted-foreground"><input required type="checkbox" name="consent" className="mt-1" />I agree to receive marketing emails from Pono and can unsubscribe at any time.</label>
+            <label className="flex items-start gap-2 text-sm text-muted-foreground"><input required type="checkbox" name="consent" className="mt-1" />I agree to receive marketing emails from O2 Entertainment and can unsubscribe at any time.</label>
           </form>
         )}
       </div>

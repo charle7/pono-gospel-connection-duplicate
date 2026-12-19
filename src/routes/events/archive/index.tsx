@@ -7,11 +7,11 @@ import { publicSiteUrl } from "@/lib/site";
 export const Route = createFileRoute("/events/archive/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(mediaLibraryQuery),
   head: () => {
-    const description = "Browse verified O2 Entertainment archival collections and original promotional media, kept separate from upcoming Pono events and ticket sales.";
+    const description = "Browse verified O2 Entertainment archival collections and original promotional media, kept separate from upcoming events and ticket sales.";
     return {
       meta: [
-        { title: "Event Media Archives — Pono" }, { name: "description", content: description },
-        { property: "og:title", content: "Pono Event Media Archives" }, { property: "og:description", content: description },
+        { title: "Event Media Archives — O2 Entertainment" }, { name: "description", content: description },
+        { property: "og:title", content: "O2 Entertainment Event Media Archives" }, { property: "og:description", content: description },
         { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
       ],
       links: [{ rel: "canonical", href: publicSiteUrl("/events/archive") }],

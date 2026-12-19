@@ -10,8 +10,8 @@ const q = queryOptions({ queryKey: ["videos"], queryFn: () => listVideos() });
 
 export const Route = createFileRoute("/videos")({
   head: () => ({ meta: [
-    { title: "Gospel Music Videos — Pono" }, { name: "description", content: "Watch gospel and contemporary Christian music videos from 20 artists, with direct YouTube playback and sharing." },
-    { property: "og:title", content: "Gospel Music Videos — Pono" }, { property: "og:description", content: "Search and watch gospel and contemporary Christian videos on Pono." },
+    { title: "Gospel Music Videos — O2 Entertainment" }, { name: "description", content: "Watch gospel and contemporary Christian music videos from 20 artists, with direct YouTube playback and sharing." },
+    { property: "og:title", content: "Gospel Music Videos — O2 Entertainment" }, { property: "og:description", content: "Search and watch gospel and contemporary Christian videos on O2 Entertainment." },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
   ] }),
   loader: ({ context }) => context.queryClient.ensureQueryData(q),
