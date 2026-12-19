@@ -185,9 +185,8 @@ export function DemoData() {
     },
   });
   const run = useMutation({
-    mutationFn: async (action: "generate" | "remove" | "reset" | "wipe") => {
-      if (action === "remove" || action === "reset") { const r = await supabase.rpc("admin_remove_synthetic"); if (r.error) throw r.error; }
-      if (action === "generate" || action === "reset") { const r = await supabase.rpc("admin_generate_synthetic", { p_count: 60 }); if (r.error) throw r.error; }
+    mutationFn: async (action: "remove" | "wipe") => {
+      if (action === "remove") { const r = await supabase.rpc("admin_remove_synthetic"); if (r.error) throw r.error; }
       if (action === "wipe") { const r = await supabase.rpc("admin_remove_demo_content"); if (r.error) throw r.error; }
     },
     onSuccess: () => { toast.success("Done"); setConfirm(""); qc.invalidateQueries(); },
@@ -199,7 +198,7 @@ export function DemoData() {
     { ok: demoLeft === 0, label: demoLeft === 0 ? "No sample content left" : `${demoLeft} sample records still live` },
     { ok: c.out["events"]!.real > 0, label: `${c.out["events"]!.real} real events published` },
     { ok: c.videosWithFiles > 0, label: `${c.videosWithFiles} videos verified playing in the preview` },
-    { ok: false, label: "Card payments run in test mode (no real money yet)" },
+    { ok: true, label: "All new ticket sales use SnappyStub; built-in checkout is disabled" },
   ] : [];
   return (
     <div className="grid gap-6">
@@ -210,9 +209,8 @@ export function DemoData() {
       <section className={card}>
         <h3 className="font-bold">Sample sales data</h3>
         <p className="mt-1 text-sm text-muted-foreground">{c?.synthetic ?? 0} synthetic orders from fictional customers. Real orders ({c?.realOrders ?? 0}) are never touched.</p>
+        <p className="mt-3 text-sm text-muted-foreground">New sample sales are disabled because every event sells only through SnappyStub.</p>
         <div className="mt-4 flex flex-wrap gap-2">
-          <button disabled={run.isPending} onClick={() => run.mutate("generate")} className={btn}>Populate 60 orders</button>
-          <button disabled={run.isPending} onClick={() => run.mutate("reset")} className="rounded-full border border-border px-4 py-2 text-sm">Reset</button>
           <button disabled={run.isPending} onClick={() => run.mutate("remove")} className="rounded-full border border-border px-4 py-2 text-sm">Remove all</button>
         </div>
       </section>

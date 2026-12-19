@@ -43,6 +43,7 @@ export function SnappyStubPanel() {
     <div className="grid gap-6">
       <div className={card}>
         <h3 className="font-bold">Connection</h3>
+        <p className="mt-2 text-sm text-muted-foreground">Every event sells only through SnappyStub. Events without synced SnappyStub tickets cannot be purchased here.</p>
         <ul className="mt-3 grid gap-1 text-sm">
           <li>{status.data?.apiKeySet ? "✓ SnappyStub key saved" : "• SnappyStub key not added yet"}</li>
           <li>{status.data?.webhookSecretSet ? "✓ Notification signing secret saved" : "• Notification signing secret not added yet"}</li>
@@ -50,7 +51,7 @@ export function SnappyStubPanel() {
           {settings.data?.last_sync_error && <li className="text-destructive">Last update failed: {settings.data.last_sync_error}</li>}
         </ul>
         <button onClick={() => sync.mutate()} disabled={sync.isPending || !status.data?.apiKeySet} className={btn + " mt-4"}>{sync.isPending ? "Updating…" : "Update events now"}</button>
-        {!ready && <p className="mt-3 text-sm text-muted-foreground">Ask in the chat to add the SnappyStub key and signing secret; they are stored privately and never shown here.</p>}
+        {!ready && <p className="mt-3 text-sm text-muted-foreground">Connect the SnappyStub account in Connectors, then add SNAPPYSTUB_WEBHOOK_SECRET in Project Settings → Secrets. Never paste the secret into chat.</p>}
         <p className="mt-4 text-sm font-semibold">Notification address to paste into SnappyStub</p>
         <div className="mt-1 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2">
           <code className="truncate rounded-lg bg-muted px-3 py-2 text-xs">{SNAPPYSTUB_WEBHOOK_URL}</code>

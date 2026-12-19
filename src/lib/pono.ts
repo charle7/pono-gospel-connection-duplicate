@@ -3,7 +3,7 @@ export type EventSummary = {
   id: string; slug: string; title: string; tagline: string; category: string; city: string; province: string; venue: string;
   starts_at: string; ends_at: string; poster_url: string | null; banner_url: string | null; capacity: number; status: string;
   featured: boolean; popularity: number; ticket_types: TicketType[];
-  /** "snappystub" events sell through SnappyStub; "builtin" events use the site's own checkout. */
+  /** Older "builtin" rows remain readable, but only synced SnappyStub events can sell tickets. */
   ticketing_provider?: string; snappystub_url?: string | null;
 };
 export type EventDetail = EventSummary & {
@@ -49,6 +49,10 @@ export function availability(e: Pick<EventSummary, "status" | "starts_at" | "end
   if (ratio >= 0.9) return "Almost Sold Out";
   if (ratio >= 0.7) return "Selling Fast";
   return "On Sale";
+}
+/** No fallback to built-in checkout: only events linked to SnappyStub can sell. */
+export function hasSnappyTicketing(e: Pick<EventSummary, "ticketing_provider" | "snappystub_url">): boolean {
+  return e.ticketing_provider === "snappystub" && !!e.snappystub_url?.startsWith("https://");
 }
 export function canBuy(a: Availability) {
   return ["On Sale", "Selling Fast", "Almost Sold Out", "Free Registration"].includes(a);

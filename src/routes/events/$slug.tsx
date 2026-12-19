@@ -6,10 +6,9 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { getEvent } from "@/lib/pono.functions";
 import { publicSiteUrl } from "@/lib/site";
-import { availability, canBuy, formatDate, formatPrice, formatTime, fromPrice } from "@/lib/pono";
+import { availability, canBuy, hasSnappyTicketing, formatDate, formatPrice, formatTime, fromPrice } from "@/lib/pono";
 import { StatusBadge } from "@/components/pono/StatusBadge";
 import { EventCard } from "@/components/pono/EventCard";
-import { CheckoutPanel } from "@/components/pono/CheckoutPanel";
 import { SnappyCheckoutPanel } from "@/components/pono/SnappyCheckoutPanel";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { MediaGallery } from "@/components/pono/MediaGallery";
@@ -47,7 +46,7 @@ function EventPage() {
   const tickets = [...e.ticket_types].sort((x, y) => x.sort_order - y.sort_order);
   const total = tickets.reduce((s, t) => s + (qty[t.id] ?? 0) * t.price_cents, 0);
   const count = Object.values(qty).reduce((s, n) => s + n, 0);
-  const snappy = e.ticketing_provider === "snappystub";
+  const snappy = hasSnappyTicketing(e);
   const currency = tickets[0]?.currency ?? "CAD";
   const pageUrl = publicSiteUrl(`/events/${e.slug}`);
   const ticketUrl = `${pageUrl}#tickets`;
@@ -130,7 +129,7 @@ function EventPage() {
             {tickets.map((t) => {
               const left = Math.max(t.quantity - t.sold, 0);
               const ended = t.sales_end_at ? new Date(t.sales_end_at) < new Date() : false;
-              const off = left === 0 || ended || !canBuy(a);
+              const off = !snappy || left === 0 || ended || !canBuy(a);
               return (
                 <div key={t.id} className={`grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-xl border border-border p-3 ${off ? "opacity-60" : ""}`}>
                   <div className="min-w-0">
@@ -148,7 +147,7 @@ function EventPage() {
           <div className="mt-4 flex justify-between border-t border-border pt-4 font-semibold"><span>Total</span><span>{count ? `${formatPrice(total)}${total ? ` ${currency}` : ""}` : "$0"}</span></div>
           {snappy
             ? <SnappyCheckoutPanel eventId={e.id} slug={e.slug} availability={a} qty={qty} total={total} count={count} currency={currency} onDone={() => setQty({})} />
-            : <CheckoutPanel eventId={e.id} availability={a} qty={qty} total={total} count={count} onDone={() => setQty({})} />}
+            : <p role="status" className="mt-4 rounded-xl bg-muted p-4 text-sm">Tickets are sold only through SnappyStub. Ticket sales for this event are not connected yet.</p>}
           <div className="mt-6 flex items-center gap-4 rounded-xl bg-muted p-3" data-ticket-url={ticketUrl}>
             <QRCodeSVG value={ticketUrl} size={72} aria-label="QR code for this event page" />
             <p className="text-xs text-muted-foreground">Scan to open this event's ticket page on your phone.</p>
@@ -162,7 +161,7 @@ function EventPage() {
           <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">{related.map((r) => <EventCard key={r.id} event={r} />)}</div>
         </section>
       )}
-      {canBuy(a) && <a href="#tickets" className="fixed inset-x-4 bottom-4 z-30 rounded-full bg-gold py-3 text-center font-semibold text-accent-foreground shadow-card lg:hidden">Buy Tickets · {fromPrice(e)}</a>}
+      {snappy && canBuy(a) && <a href="#tickets" className="fixed inset-x-4 bottom-4 z-30 rounded-full bg-gold py-3 text-center font-semibold text-accent-foreground shadow-card lg:hidden">Buy Tickets · {fromPrice(e)}</a>}
     </>
   );
 }

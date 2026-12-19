@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 import { useEffect, useRef, useState } from "react";
-import { formatDate, formatTime, fromPrice, type HeroSlide } from "@/lib/pono";
+import { formatDate, formatTime, fromPrice, hasSnappyTicketing, type HeroSlide } from "@/lib/pono";
 import { publicSiteUrl } from "@/lib/site";
 
 export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
@@ -47,7 +47,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
             <div><dt className="opacity-60">Tickets</dt><dd className="font-semibold text-gold">{fromPrice(ev)}</dd></div>
           </dl>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link to="/events/$slug" params={{ slug: ev.slug }} hash="tickets" className="rounded-full bg-gold px-6 py-3 font-semibold text-accent-foreground hover:opacity-90">Buy Tickets</Link>
+            <Link to="/events/$slug" params={{ slug: ev.slug }} hash="tickets" className="rounded-full bg-gold px-6 py-3 font-semibold text-accent-foreground hover:opacity-90">{hasSnappyTicketing(ev) ? "Buy Tickets" : "View Event"}</Link>
             <Link to="/events/$slug" params={{ slug: ev.slug }} className="rounded-full border border-ink-foreground/40 px-6 py-3 font-semibold hover:bg-ink-foreground/10">Learn More</Link>
           </div>
         </div>

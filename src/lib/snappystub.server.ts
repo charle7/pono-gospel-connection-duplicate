@@ -1,9 +1,11 @@
 import { publicDb } from "./pono.server";
-import { SNAPPYSTUB_API_PATH, SNAPPYSTUB_DEFAULT_ORIGIN, snappyEventsSchema } from "./snappystub";
+import { SNAPPYSTUB_DEFAULT_ORIGIN, snappyEventsSchema } from "./snappystub";
 
 /** Secrets stay on the server: read inside handlers only, never returned to a page. */
 export function snappyKeys() {
-  return { apiKey: process.env["SNAPPYSTUB_API_KEY"] ?? "", webhookSecret: process.env["SNAPPYSTUB_WEBHOOK_SECRET"] ?? "" };
+  const connectionKey = process.env["UDC_SNAPPYSTUB_API_KEY"] ?? "";
+  const gatewayKey = process.env["LOVABLE_API_KEY"] ?? "";
+  return { apiKey: connectionKey && gatewayKey ? connectionKey : "", webhookSecret: process.env["SNAPPYSTUB_WEBHOOK_SECRET"] ?? "", gatewayKey };
 }
 
 export async function snappySettings(): Promise<{ origin: string; gridWidgetId: string | null }> {
@@ -13,9 +15,10 @@ export async function snappySettings(): Promise<{ origin: string; gridWidgetId: 
 
 async function api(path: string, apiKey: string, init: RequestInit = {}) {
   const { origin } = await snappySettings();
-  const res = await fetch(`${origin}${SNAPPYSTUB_API_PATH}${path}`, {
+  const { gatewayKey } = snappyKeys();
+  const res = await fetch(`https://connector-gateway.lovable.dev/udc_snappystub${path}`, {
     ...init, redirect: "manual", signal: AbortSignal.timeout(10_000),
-    headers: { ...(init.headers as Record<string, string> | undefined), Authorization: `Bearer ${apiKey}`, Accept: "application/json" },
+    headers: { ...(init.headers as Record<string, string> | undefined), Authorization: `Bearer ${gatewayKey}`, "X-Connection-Api-Key": apiKey, Accept: "application/json" },
   });
   const json = (res.headers.get("content-type") ?? "").includes("json") ? ((await res.json().catch(() => null)) as { data?: unknown; error?: { code?: string } } | null) : null;
   return { origin, status: res.status, ok: res.ok, data: json?.data, code: json?.error?.code ?? "" };

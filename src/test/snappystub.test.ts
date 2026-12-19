@@ -1,6 +1,7 @@
 import { createHmac } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { isSnappyUrl, resizeHeight, snappyEmbedUrl, snappyWebhookSchema, verifySnappySignature } from "@/lib/snappystub";
+import { hasSnappyTicketing } from "@/lib/pono";
 import { summarizeSnappyOrders } from "@/lib/snappystub-sales";
 
 const secret = "test-signing-secret", now = 1_800_000_000_000, t = now / 1000;
@@ -62,5 +63,17 @@ describe("SnappyStub sales totals", () => {
       { status: "paid", currency: "USD", total_minor: 2000, tickets: 1 },
       { status: "refunded", currency: "CAD", total_minor: 9900, tickets: 4 },
     ])).toEqual({ paidOrders: 2, tickets: 3, refundedOrders: 1, sales: [{ currency: "CAD", minor: 5300 }, { currency: "USD", minor: 2000 }] });
+  });
+});
+
+
+describe("SnappyStub-only ticket sales", () => {
+  it("blocks the built-in checkout on every older event even if a URL is set", () => {
+    expect(hasSnappyTicketing({ ticketing_provider: "builtin", snappystub_url: "https://snappy-ticket-sprout.lovable.app/events/test" })).toBe(false);
+    expect(hasSnappyTicketing({})).toBe(false);
+  });
+  it("requires synced SnappyStub ticketing with a secure event page", () => {
+    expect(hasSnappyTicketing({ ticketing_provider: "snappystub", snappystub_url: null })).toBe(false);
+    expect(hasSnappyTicketing({ ticketing_provider: "snappystub", snappystub_url: "https://snappy-ticket-sprout.lovable.app/events/test" })).toBe(true);
   });
 });

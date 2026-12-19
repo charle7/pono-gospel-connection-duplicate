@@ -1,10 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import { CalendarDays, MapPin } from "lucide-react";
-import { availability, canBuy, formatDate, fromPrice, type EventSummary } from "@/lib/pono";
+import { availability, canBuy, hasSnappyTicketing, formatDate, fromPrice, type EventSummary } from "@/lib/pono";
 import { StatusBadge } from "./StatusBadge";
 
 export function EventCard({ event }: { event: EventSummary }) {
   const a = availability(event);
+  const sells = hasSnappyTicketing(event) && canBuy(a);
   return (
     <article className="group flex flex-col overflow-hidden rounded-2xl bg-card shadow-card ring-1 ring-border transition hover:-translate-y-1">
       <Link to="/events/$slug" params={{ slug: event.slug }} className="relative block aspect-[4/5] overflow-hidden bg-ink">
@@ -24,8 +25,8 @@ export function EventCard({ event }: { event: EventSummary }) {
         <p className="flex min-w-0 items-center gap-2"><MapPin className="size-4 shrink-0 text-primary" /><span className="truncate">{event.venue}, {event.city}</span></p>
         <div className="mt-auto flex items-center justify-between pt-3">
           <span className="font-semibold">{fromPrice(event)}</span>
-          <Link to="/events/$slug" params={{ slug: event.slug }} className={`rounded-full px-4 py-2 text-xs font-semibold ${canBuy(a) ? "bg-primary text-primary-foreground hover:bg-primary/90" : "bg-muted text-muted-foreground"}`}>
-            {canBuy(a) ? (a === "Free Registration" ? "Register" : "Buy Tickets") : a === "Waitlist Available" ? "Join Waitlist" : "View Event"}
+          <Link to="/events/$slug" params={{ slug: event.slug }} className={`rounded-full px-4 py-2 text-xs font-semibold ${sells ? "bg-primary text-primary-foreground hover:bg-primary/90" : "bg-muted text-muted-foreground"}`}>
+            {sells ? (a === "Free Registration" ? "Register" : "Buy Tickets") : "View Event"}
           </Link>
         </div>
       </div>
