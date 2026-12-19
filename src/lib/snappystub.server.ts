@@ -47,7 +47,10 @@ export async function syncSnappyEvents(): Promise<SyncResult> {
 export async function createSnappyCheckout(input: { event_slug: string; buyer_email: string; items: { ticket_type_id: string; quantity: number }[] }, idempotencyKey: string) {
   const { apiKey } = snappyKeys();
   if (!apiKey) return { url: null, code: "not_connected", origin: (await snappySettings()).origin };
-  const r = await api("/checkout-sessions", apiKey, { method: "POST", headers: { "Content-Type": "application/json", "Idempotency-Key": idempotencyKey }, body: JSON.stringify(input) });
+  let r: Awaited<ReturnType<typeof api>>;
+  // Unreachable or timed out: report it as a failed request so the buyer is sent to the event's SnappyStub page.
+  try { r = await api("/checkout-sessions", apiKey, { method: "POST", headers: { "Content-Type": "application/json", "Idempotency-Key": idempotencyKey }, body: JSON.stringify(input) }); }
+  catch { return { url: null, code: "request_failed", origin: (await snappySettings()).origin }; }
   const url = (r.data as { checkout_url?: unknown } | undefined)?.checkout_url;
   return { url: r.ok && typeof url === "string" ? url : null, code: r.code || (r.ok ? "" : "request_failed"), origin: r.origin };
 }
