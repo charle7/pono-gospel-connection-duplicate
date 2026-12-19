@@ -45,22 +45,22 @@ export function Header() {
       </div>
       <div className="container-pono flex h-16 items-center gap-4">
         <Link to="/" aria-label="O2 Entertainment home"><Logo /></Link>
-        <nav className="ml-4 hidden items-center gap-1 xl:flex">
+        <nav className="ml-2 hidden items-center xl:flex">
           {NAV.slice(1).map((n) => (
-            <Link key={n.to} to={n.to} className="rounded-md px-2.5 py-2 text-sm opacity-80 hover:opacity-100" activeProps={{ className: "text-gold opacity-100" }}>{n.label}</Link>
+            <Link key={n.to} to={n.to} className="rounded-md px-2 py-2 text-sm whitespace-nowrap opacity-80 hover:opacity-100" activeProps={{ className: "text-gold opacity-100" }}>{n.label}</Link>
           ))}
         </nav>
-        <form className="ml-auto hidden md:block" onSubmit={(e) => { e.preventDefault(); go(q ? { q } : {}); }}>
+        <form className="ml-auto hidden md:block xl:hidden 2xl:block" onSubmit={(e) => { e.preventDefault(); go(q ? { q } : {}); }}>
           <label className="flex items-center gap-2 rounded-full bg-ink-2 px-3 py-1.5">
             <Search className="size-4 opacity-60" />
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search events" aria-label="Search events" className="w-36 bg-transparent text-sm outline-hidden placeholder:opacity-60" />
           </label>
         </form>
-        <Link to="/events" className="ml-auto hidden rounded-full bg-gold px-4 py-2 text-sm font-semibold text-accent-foreground sm:inline-flex md:ml-0">Explore Events</Link>
+        <Link to="/events" className="ml-auto hidden shrink-0 rounded-full bg-gold px-4 py-2 text-sm font-semibold whitespace-nowrap text-accent-foreground sm:inline-flex md:ml-0 xl:ml-auto 2xl:ml-0">Explore Events</Link>
         {user ? (
-          <Link to="/my-tickets" className="hidden text-sm font-semibold sm:inline">My Tickets</Link>
+          <Link to="/my-tickets" className="hidden shrink-0 text-sm font-semibold whitespace-nowrap sm:inline">My Tickets</Link>
         ) : (
-          <Link to="/auth" className="hidden text-sm font-semibold sm:inline">Sign in</Link>
+          <Link to="/auth" className="hidden shrink-0 text-sm font-semibold whitespace-nowrap sm:inline">Sign in</Link>
         )}
         <button className="ml-auto xl:hidden sm:ml-0" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
       </div>
