@@ -4,7 +4,8 @@ Done: replaced the fictional artist directory with 20 real artists; imported 20 
 Done: migrated the O2 legacy media library with 16 inventoried source records, protected master archives, optimized web media, searchable gallery, verified historical archive, rights-gated private admin uploads and collection management. Existing events, artists, tickets and the old O2 site were not deactivated or overwritten.
 Done: SnappyStub ticketing connection — hourly event and availability updates, ticket tiers and pop-up checkout, optional all-dates widget on Event tickets, signed sale/refund notifications with duplicate protection, admin SnappyStub section.
 Done: SnappyStub-only checkout on every event; built-in orders and synthetic sales generation blocked; older event pages stay visible without purchasing until SnappyStub ticket data is synced. Connected SnappyStub securely; its published event feed currently returns no events.
-In progress: verify and deploy the existing signed, duplicate-safe webhook receiver; supply its exact public HTTPS address.
+Done: verified the existing webhook signature checks and database duplicate protection; requested Lovable publication and supplied the exact stable HTTPS registration URL.
+Open: webhook publication confirmation — the first post-publication request still returned 404 while the new deployment was pending; signed end-to-end processing awaits the signing secret in Project Settings → Secrets.
 
 Open:
 - Fred Hammond portrait — waiting for a correctly identified, suitably licensed image; initials and a pending-review notice are shown meanwhile
