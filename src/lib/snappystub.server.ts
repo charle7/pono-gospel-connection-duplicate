@@ -9,7 +9,8 @@ export function snappyKeys() {
 }
 
 export async function snappySettings(): Promise<{ origin: string; gridWidgetId: string | null }> {
-  const { data } = await publicDb().from("snappystub_settings").select("app_origin,grid_widget_id").maybeSingle();
+  const { data: rows } = await publicDb().rpc("snappystub_public_settings");
+  const data = rows?.[0];
   return { origin: data?.app_origin ?? SNAPPYSTUB_DEFAULT_ORIGIN, gridWidgetId: data?.grid_widget_id ?? null };
 }
 

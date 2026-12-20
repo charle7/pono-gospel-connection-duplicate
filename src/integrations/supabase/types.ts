@@ -1456,6 +1456,13 @@ export type Database = {
         Args: { p_approve: boolean; p_order: string }
         Returns: undefined
       }
+      snappystub_public_settings: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          app_origin: string
+          grid_widget_id: string
+        }[]
+      }
       snappystub_record_webhook: {
         Args: { p_delivery: string; p_payload: Json }
         Returns: string

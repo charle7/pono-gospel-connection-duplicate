@@ -99,6 +99,13 @@
       "when": 1797706374754,
       "tag": "0013_retire_builtin_ticket_sales",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1797752136743,
+      "tag": "0014_limit_snappystub_settings_reads",
+      "breakpoints": true
     }
   ]
 }
